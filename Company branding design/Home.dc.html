@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex·Peptides — Research-grade compounds</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Marketing — Landing" description="Editorial marketing landing page: hero, trust strip, testing standard, featured compounds, process, closing CTA. Built on the shared site chrome." -->
+<helmet>
+<script src="./ds-base.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; }
+  ::selection { background: var(--moss-200); }
+</style>
+</helmet>
+<div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
+
+  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
+  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
+
+  <!-- Hero -->
+  <section style="max-width:var(--container-max); margin:0 auto; padding:80px 32px 60px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;">
+    <div>
+      <div style="display:flex; gap:8px; margin-bottom:22px;">
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Badge" tone="accent" hint-size="130px,26px">Third-party tested</x-import>
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Badge" tone="neutral" hint-size="120px,26px">USA compounded</x-import>
+      </div>
+      <h1 style="font-family:var(--font-display); font-size:var(--text-display-xl); line-height:1.04; letter-spacing:-0.02em; font-weight:500; color:var(--ink-900); margin:0;">Precision in<br>every peptide.</h1>
+      <p style="margin-top:22px; font-size:var(--text-lg); line-height:1.6; color:var(--text-body); max-width:460px;">Research-grade compounds for those who don't compromise. Sourced, tested, and documented — with a certificate of analysis in every shipment.</p>
+      <div style="display:flex; gap:12px; margin-top:30px;">
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="solid" on-click="{{ goCatalog }}" hint-size="170px,52px">Shop the catalog<i data-lucide="arrow-right" style="width:17px; height:17px; margin-left:8px;"></i></x-import>
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="ghost" on-click="{{ goJournal }}" hint-size="180px,52px">View testing standards</x-import>
+      </div>
+      <div style="margin-top:34px; display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-faint); letter-spacing:0.04em;">
+        <span>99.2% AVG PURITY</span><span>·</span><span>1,400+ COAs ISSUED</span><span>·</span><span>SHIPPED FROM USA</span>
+      </div>
+    </div>
+    <div>
+      <div style="overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card);">
+        <div style="width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 100% at 50% 0%, var(--bone-50), var(--bone-200));">
+          <div style="position:relative; width:104px; height:216px; background:linear-gradient(100deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border:1px solid var(--border-default); border-radius:5px 5px 7px 7px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+            <div style="height:16%; background:var(--moss-500); border-radius:5px 5px 2px 2px; margin:-1px -1px 0;"></div>
+            <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+              <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; color:var(--text-muted); text-transform:uppercase;">APEX · BPC-157</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section style="border-top:1px solid var(--border-hairline); border-bottom:1px solid var(--border-hairline); background:var(--surface-raised);">
+    <div style="max-width:var(--container-max); margin:0 auto; padding:24px 32px; display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <i data-lucide="flask-conical" style="width:22px; height:22px; color:var(--moss-500); flex-shrink:0;"></i>
+        <div><div style="font-size:var(--text-sm); font-weight:600; color:var(--text-strong);">99%+ purity</div><div style="font-size:var(--text-xs); color:var(--text-muted);">Verified by mass spec</div></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <i data-lucide="shield-check" style="width:22px; height:22px; color:var(--moss-500); flex-shrink:0;"></i>
+        <div><div style="font-size:var(--text-sm); font-weight:600; color:var(--text-strong);">COA included</div><div style="font-size:var(--text-xs); color:var(--text-muted);">Every batch, every order</div></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <i data-lucide="truck" style="width:22px; height:22px; color:var(--moss-500); flex-shrink:0;"></i>
+        <div><div style="font-size:var(--text-sm); font-weight:600; color:var(--text-strong);">Cold-chain shipping</div><div style="font-size:var(--text-xs); color:var(--text-muted);">Temperature-controlled</div></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <i data-lucide="award" style="width:22px; height:22px; color:var(--moss-500); flex-shrink:0;"></i>
+        <div><div style="font-size:var(--text-sm); font-weight:600; color:var(--text-strong);">Sourced to standard</div><div style="font-size:var(--text-xs); color:var(--text-muted);">Audited suppliers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured compounds -->
+  <section style="max-width:var(--container-max); margin:0 auto; padding:80px 32px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px;">
+      <div>
+        <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint); margin-bottom:6px;">The catalog</div>
+        <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; color:var(--ink-900); margin:0;">Curated compounds</h2>
+      </div>
+      <a href="Catalog.dc.html" style="font-size:var(--text-sm); font-weight:600; color:var(--moss-600); text-decoration:none; display:inline-flex; align-items:center; gap:6px;" style-hover="color:var(--moss-500);">View all<i data-lucide="arrow-right" style="width:15px; height:15px;"></i></a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;">
+
+      <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
+        <div style="position:relative;">
+          <div style="width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 100% at 50% 0%, var(--bone-50), var(--bone-200));">
+            <div style="position:relative; width:60px; height:124px; background:linear-gradient(100deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border:1px solid var(--border-default); border-radius:4px 4px 6px 6px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+              <div style="height:16%; background:var(--moss-500); border-radius:4px 4px 2px 2px; margin:-1px -1px 0;"></div>
+            </div>
+          </div>
+          <div style="position:absolute; top:12px; left:12px;"><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Badge" tone="brass" variant="solid" hint-size="88px,24px">Best seller</x-import></div>
+        </div>
+        <div style="padding:var(--space-4); display:flex; flex-direction:column; gap:4px; flex:1;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between;"><span style="font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--text-strong);">BPC-157</span><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">5 mg</span></div>
+          <span style="font-size:var(--text-sm); color:var(--text-muted);">Body Protection Compound</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:4px;"><i data-lucide="shield-check" style="width:14px; height:14px; color:var(--moss-500);"></i><span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">99.2% purity</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;"><span style="font-size:var(--text-lg); font-weight:600; color:var(--text-strong);">$68</span><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="sm" variant="outline" on-click="{{ stopClick }}" hint-size="56px,34px">Add</x-import></div>
+        </div>
+      </div>
+
+      <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
+        <div style="position:relative;">
+          <div style="width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 100% at 50% 0%, var(--bone-50), var(--bone-200));">
+            <div style="position:relative; width:60px; height:124px; background:linear-gradient(100deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border:1px solid var(--border-default); border-radius:4px 4px 6px 6px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+              <div style="height:16%; background:var(--ink-800); border-radius:4px 4px 2px 2px; margin:-1px -1px 0;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:var(--space-4); display:flex; flex-direction:column; gap:4px; flex:1;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between;"><span style="font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--text-strong);">TB-500</span><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">5 mg</span></div>
+          <span style="font-size:var(--text-sm); color:var(--text-muted);">Thymosin Beta-4 fragment</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:4px;"><i data-lucide="shield-check" style="width:14px; height:14px; color:var(--moss-500);"></i><span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">98.9% purity</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;"><span style="font-size:var(--text-lg); font-weight:600; color:var(--text-strong);">$92</span><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="sm" variant="outline" on-click="{{ stopClick }}" hint-size="56px,34px">Add</x-import></div>
+        </div>
+      </div>
+
+      <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
+        <div style="position:relative;">
+          <div style="width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 100% at 50% 0%, var(--bone-50), var(--bone-200));">
+            <div style="position:relative; width:60px; height:124px; background:linear-gradient(100deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border:1px solid var(--border-default); border-radius:4px 4px 6px 6px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+              <div style="height:16%; background:var(--brass-500); border-radius:4px 4px 2px 2px; margin:-1px -1px 0;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:var(--space-4); display:flex; flex-direction:column; gap:4px; flex:1;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between;"><span style="font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--text-strong);">GHK-Cu</span><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">50 mg</span></div>
+          <span style="font-size:var(--text-sm); color:var(--text-muted);">Copper tripeptide</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:4px;"><i data-lucide="shield-check" style="width:14px; height:14px; color:var(--moss-500);"></i><span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">99.0% purity</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;"><span style="font-size:var(--text-lg); font-weight:600; color:var(--text-strong);">$74</span><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="sm" variant="outline" on-click="{{ stopClick }}" hint-size="56px,34px">Add</x-import></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- The standard (dark editorial) -->
+  <section style="background:var(--ink-900); color:var(--bone-100);">
+    <div style="max-width:var(--container-max); margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;">
+      <div>
+        <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--moss-400); margin-bottom:16px;">The standard</div>
+        <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; line-height:1.1; color:var(--bone-50); margin:0;">We test what we sell, and we show our work.</h2>
+        <p style="margin-top:20px; font-size:var(--text-base); line-height:1.68; color:var(--bone-300); max-width:440px;">Every batch is analyzed by an independent laboratory for identity, purity, and mass. The certificate of analysis ships with your order — not on request, not for a fee.</p>
+        <div style="margin-top:28px;">
+          <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="md" variant="accent" on-click="{{ goJournal }}" hint-size="170px,44px">Read our methodology</x-import>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--border-on-dark); border:1px solid var(--border-on-dark); border-radius:var(--radius-lg); overflow:hidden;">
+        <div style="background:var(--ink-800); padding:28px;">
+          <div style="font-family:var(--font-mono); font-size:38px; font-weight:500; color:var(--bone-50); letter-spacing:-0.01em;">99.2%</div>
+          <div style="font-size:var(--text-sm); color:var(--bone-400); margin-top:6px;">Average purity, HPLC-verified</div>
+        </div>
+        <div style="background:var(--ink-800); padding:28px;">
+          <div style="font-family:var(--font-mono); font-size:38px; font-weight:500; color:var(--bone-50); letter-spacing:-0.01em;">1419.53</div>
+          <div style="font-size:var(--text-sm); color:var(--bone-400); margin-top:6px;">Da, confirmed by mass spec</div>
+        </div>
+        <div style="background:var(--ink-800); padding:28px;">
+          <div style="font-family:var(--font-mono); font-size:38px; font-weight:500; color:var(--bone-50); letter-spacing:-0.01em;">1,400+</div>
+          <div style="font-size:var(--text-sm); color:var(--bone-400); margin-top:6px;">Certificates of analysis issued</div>
+        </div>
+        <div style="background:var(--ink-800); padding:28px;">
+          <div style="font-family:var(--font-mono); font-size:38px; font-weight:500; color:var(--bone-50); letter-spacing:-0.01em;">2–8°C</div>
+          <div style="font-size:var(--text-sm); color:var(--bone-400); margin-top:6px;">Cold-chain, origin to door</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="border-top:1px solid var(--border-hairline); background:var(--surface-raised);">
+    <div style="max-width:var(--container-max); margin:0 auto; padding:80px 32px;">
+      <div style="text-align:center; margin-bottom:48px;">
+        <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint); margin-bottom:8px;">From lab to door</div>
+        <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; color:var(--ink-900); margin:0;">A documented chain of custody</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:40px;">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--moss-600); letter-spacing:0.1em;">01</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:12px;"><i data-lucide="microscope" style="width:20px; height:20px; color:var(--ink-800);"></i><h3 style="font-family:var(--font-display); font-size:20px; font-weight:500; color:var(--ink-900); margin:0;">Sourced &amp; audited</h3></div>
+          <p style="margin-top:10px; font-size:var(--text-sm); line-height:1.6; color:var(--text-muted);">Compounds come only from suppliers we've audited against a written standard for identity and handling.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--moss-600); letter-spacing:0.1em;">02</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:12px;"><i data-lucide="flask-conical" style="width:20px; height:20px; color:var(--ink-800);"></i><h3 style="font-family:var(--font-display); font-size:20px; font-weight:500; color:var(--ink-900); margin:0;">Independently tested</h3></div>
+          <p style="margin-top:10px; font-size:var(--text-sm); line-height:1.6; color:var(--text-muted);">Each batch is analyzed by a third-party lab for purity and mass. Results are recorded on a certificate of analysis.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--moss-600); letter-spacing:0.1em;">03</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:12px;"><i data-lucide="truck" style="width:20px; height:20px; color:var(--ink-800);"></i><h3 style="font-family:var(--font-display); font-size:20px; font-weight:500; color:var(--ink-900); margin:0;">Cold-chain shipped</h3></div>
+          <p style="margin-top:10px; font-size:var(--text-sm); line-height:1.6; color:var(--text-muted);">Orders ship temperature-controlled between 2–8°C, with the COA enclosed, so what you receive matches what we tested.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section style="max-width:var(--container-max); margin:0 auto; padding:88px 32px; text-align:center;">
+    <h2 style="font-family:var(--font-display); font-size:var(--text-display-l); font-weight:500; line-height:1.08; letter-spacing:-0.02em; color:var(--ink-900); margin:0 auto; max-width:640px;">Research deserves a supplier that documents everything.</h2>
+    <p style="margin:20px auto 0; font-size:var(--text-lg); line-height:1.6; color:var(--text-body); max-width:520px;">Browse the catalog, or talk to us about wholesale and custom synthesis.</p>
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:30px;">
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="solid" on-click="{{ goCatalog }}" hint-size="170px,52px">Shop the catalog<i data-lucide="arrow-right" style="width:17px; height:17px; margin-left:8px;"></i></x-import>
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="outline" hint-size="150px,52px">Contact wholesale</x-import>
+    </div>
+  </section>
+
+  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.drawIcons(); }
+  componentDidUpdate() { this.drawIcons(); }
+  drawIcons() {
+    const run = () => window.lucide && window.lucide.createIcons();
+    run();
+    setTimeout(run, 120);
+    setTimeout(run, 400);
+  }
+  site() {
+    const map = { home: 'Home.dc.html', catalog: 'Catalog.dc.html', journal: 'Journal.dc.html' };
+    return {
+      nav: (k) => { if (map[k]) window.location.href = map[k]; },
+      goCatalog: () => { window.location.href = 'Catalog.dc.html'; },
+      goProduct: () => { window.location.href = 'Product.dc.html'; },
+      goJournal: () => { window.location.href = 'Journal.dc.html'; },
+      stopClick: (e) => e.stopPropagation(),
+      brandNode: React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 10 } },
+        React.createElement('img', { src: 'assets/apex-mark.svg', alt: 'Apex Peptides mark', style: { width: 26, height: 26, display: 'block' } }),
+        React.createElement('span', null, 'Apex', React.createElement('span', { style: { color: 'var(--moss-500)' } }, '·'), 'Peptides')
+      ),
+    };
+  }
+  renderVals() { return this.site(); }
+}
+</script>
+</body>
+</html>

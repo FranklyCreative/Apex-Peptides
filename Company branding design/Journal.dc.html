@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Apex·Peptides</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Editorial — Journal Article" description="Long-form editorial article: category eyebrow, serif headline, deck, byline meta, lead figure, prose body with section headings, a pull quote and a data callout. Built on the shared site chrome." -->
+<helmet>
+<script src="./ds-base.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; }
+  ::selection { background: var(--moss-200); }
+</style>
+</helmet>
+<div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
+
+  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
+  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" active="journal" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
+
+  <article style="max-width:720px; margin:0 auto; padding:56px 32px 40px;">
+
+    <!-- Header -->
+    <a href="#" style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:var(--text-sm); font-weight:500; text-decoration:none; margin-bottom:28px;" style-hover="color:var(--text-strong);">
+      <i data-lucide="arrow-left" style="width:16px; height:16px;"></i>Journal
+    </a>
+    <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--moss-600); margin-bottom:16px;">Testing standards</div>
+    <h1 style="font-family:var(--font-display); font-size:var(--text-display-l); font-weight:500; line-height:1.08; letter-spacing:-0.02em; color:var(--ink-900); margin:0;">What a certificate of analysis actually tells you</h1>
+    <p style="margin-top:18px; font-size:var(--text-lg); line-height:1.6; color:var(--text-muted);">Purity is a number on a page until you know how it was measured. A short guide to reading the document that ships with every order.</p>
+
+    <div style="display:flex; align-items:center; gap:16px; margin-top:24px; padding-top:20px; border-top:1px solid var(--border-hairline); font-size:var(--text-sm); color:var(--text-muted);">
+      <span style="color:var(--text-strong); font-weight:600;">Dr. Lena Whitfield</span>
+      <span style="color:var(--border-strong);">·</span>
+      <span style="font-family:var(--font-mono); font-size:var(--text-xs);">MARCH 2026</span>
+      <span style="color:var(--border-strong);">·</span>
+      <span style="display:inline-flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:14px; height:14px;"></i>6 min read</span>
+    </div>
+  </article>
+
+  <!-- Lead figure -->
+  <figure style="max-width:960px; margin:8px auto 0; padding:0 32px;">
+    <div style="width:100%; aspect-ratio:16/9; border-radius:var(--radius-lg); border:1px solid var(--border-hairline); background-color:var(--bone-200); background-image:repeating-linear-gradient(135deg, transparent, transparent 11px, rgba(26,30,27,0.04) 11px, rgba(26,30,27,0.04) 22px); display:flex; align-items:center; justify-content:center;">
+      <span style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.1em; color:var(--text-faint); text-transform:uppercase;">figure · HPLC chromatogram</span>
+    </div>
+    <figcaption style="margin-top:10px; font-size:var(--text-xs); color:var(--text-faint); font-family:var(--font-mono);">Fig. 1 — A representative purity trace. Replace with supplied lab imagery.</figcaption>
+  </figure>
+
+  <!-- Body -->
+  <div style="max-width:720px; margin:44px auto 0; padding:0 32px;">
+    <p style="margin:0 0 20px; font-size:1.0625rem; line-height:1.75; color:var(--text-body);">Every vial we ship is accompanied by a certificate of analysis — a one-page record of what an independent laboratory found when it tested that batch. It is the single most useful document in the box, and the one most often skimmed past. Here is how to read it.</p>
+
+    <h2 style="font-family:var(--font-display); font-size:1.75rem; font-weight:500; letter-spacing:-0.01em; color:var(--ink-900); margin:40px 0 14px;">Identity comes before purity</h2>
+    <p style="margin:0 0 20px; font-size:1.0625rem; line-height:1.75; color:var(--text-body);">Before purity means anything, the compound has to be what the label says. Mass spectrometry confirms molecular weight to two decimal places; for BPC-157 that figure is <strong style="font-family:var(--font-mono); font-weight:500;">1419.53&nbsp;Da</strong>. A match here is the difference between a verified compound and an assumption.</p>
+
+    <blockquote style="margin:32px 0; padding:4px 0 4px 24px; border-left:3px solid var(--moss-500); font-family:var(--font-display); font-size:1.5rem; line-height:1.4; color:var(--ink-900); font-style:italic;">
+      A purity figure without a method behind it is marketing, not measurement.
+    </blockquote>
+
+    <h2 style="font-family:var(--font-display); font-size:1.75rem; font-weight:500; letter-spacing:-0.01em; color:var(--ink-900); margin:40px 0 14px;">Reading the purity figure</h2>
+    <p style="margin:0 0 20px; font-size:1.0625rem; line-height:1.75; color:var(--text-body);">Purity is measured by high-performance liquid chromatography, which separates a sample into its components and reports each as a percentage of the whole. Our catalog averages <strong style="font-family:var(--font-mono); font-weight:500;">99.2%</strong>. The remaining fraction — related peptides, salts, residual solvent — is itemized, not hidden.</p>
+
+    <!-- Data callout -->
+    <div style="margin:32px 0; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); background:var(--surface-raised); overflow:hidden;">
+      <div style="padding:12px 20px; border-bottom:1px solid var(--border-hairline); font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint);">On a typical certificate</div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr);">
+        <div style="padding:20px; border-right:1px solid var(--border-hairline);"><div style="font-family:var(--font-mono); font-size:26px; font-weight:500; color:var(--ink-900);">99.2%</div><div style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">HPLC purity</div></div>
+        <div style="padding:20px; border-right:1px solid var(--border-hairline);"><div style="font-family:var(--font-mono); font-size:26px; font-weight:500; color:var(--ink-900);">1419.53</div><div style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Da, mass spec</div></div>
+        <div style="padding:20px;"><div style="font-family:var(--font-mono); font-size:26px; font-weight:500; color:var(--ink-900);">&lt;0.5%</div><div style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Residual solvent</div></div>
+      </div>
+    </div>
+
+    <h2 style="font-family:var(--font-display); font-size:1.75rem; font-weight:500; letter-spacing:-0.01em; color:var(--ink-900); margin:40px 0 14px;">Why it ships in the box</h2>
+    <p style="margin:0 0 20px; font-size:1.0625rem; line-height:1.75; color:var(--text-body);">Some suppliers publish a certificate on request, or link a generic one that isn't tied to your batch. We print the certificate for the specific lot you receive and enclose it — because the number only means something if it belongs to the vial in your hand. For laboratory research use only.</p>
+
+    <div style="margin-top:40px; padding-top:24px; border-top:1px solid var(--border-hairline); display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; gap:8px;">
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="80px,28px">Testing</x-import>
+        <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="70px,28px">Sourcing</x-import>
+      </div>
+      <div style="display:flex; gap:14px; color:var(--text-muted);">
+        <a href="#" aria-label="Share" style="display:inline-flex; color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="share-2" style="width:18px; height:18px;"></i></a>
+        <a href="#" aria-label="Save" style="display:inline-flex; color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="bookmark" style="width:18px; height:18px;"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:56px;">
+    <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.drawIcons(); }
+  componentDidUpdate() { this.drawIcons(); }
+  drawIcons() {
+    const run = () => window.lucide && window.lucide.createIcons();
+    run(); setTimeout(run, 120); setTimeout(run, 400);
+  }
+  site() {
+    const map = { home: 'Home.dc.html', catalog: 'Catalog.dc.html', journal: 'Journal.dc.html' };
+    return {
+      nav: (k) => { if (map[k]) window.location.href = map[k]; },
+      goCatalog: () => { window.location.href = 'Catalog.dc.html'; },
+      goProduct: () => { window.location.href = 'Product.dc.html'; },
+      goJournal: () => { window.location.href = 'Journal.dc.html'; },
+      stopClick: (e) => e.stopPropagation(),
+      brandNode: React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 10 } },
+        React.createElement('img', { src: 'assets/apex-mark.svg', alt: 'Apex Peptides mark', style: { width: 26, height: 26, display: 'block' } }),
+        React.createElement('span', null, 'Apex', React.createElement('span', { style: { color: 'var(--moss-500)' } }, '·'), 'Peptides')
+      ),
+    };
+  }
+  renderVals() { return this.site(); }
+}
+</script>
+</body>
+</html>
