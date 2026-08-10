@@ -1,0 +1,9 @@
+/* Apex Peptides — Webfonts
+ * SUBSTITUTION NOTE: No brand font files were provided. These are the
+ * closest high-quality Google Fonts matches for a clinical-luxury identity.
+ * Replace with licensed brand fonts when available.
+ *   Display serif → Newsreader   (editorial, refined)
+ *   UI / body     → Hanken Grotesk (clean humanist grotesk)
+ *   Data / mono   → IBM Plex Mono  (lab / spec sheets)
+ */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
