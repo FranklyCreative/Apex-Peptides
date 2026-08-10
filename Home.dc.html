@@ -15,6 +15,12 @@
 <style>
   html, body { margin: 0; padding: 0; }
   ::selection { background: var(--moss-200); }
+  @media (max-width: 720px) {
+    body { overflow-x: hidden; }
+    header > div { height: auto !important; flex-wrap: wrap; padding: 12px 20px !important; row-gap: 6px; }
+    header nav { order: 3; width: 100%; gap: 20px !important; }
+    footer > div { grid-template-columns: 1fr 1fr !important; }
+  }
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
@@ -23,7 +29,7 @@
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
 
   <!-- Hero -->
-  <section style="max-width:var(--container-max); margin:0 auto; padding:80px 32px 60px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;">
+  <section style="max-width:var(--container-max); margin:0 auto; padding:80px 32px 60px; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center;">
     <div>
       <div style="display:flex; gap:8px; margin-bottom:22px;">
         <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Badge" tone="accent" hint-size="130px,26px">Third-party tested</x-import>
@@ -31,11 +37,11 @@
       </div>
       <h1 style="font-family:var(--font-display); font-size:var(--text-display-xl); line-height:1.04; letter-spacing:-0.02em; font-weight:500; color:var(--ink-900); margin:0;">Precision in<br>every peptide.</h1>
       <p style="margin-top:22px; font-size:var(--text-lg); line-height:1.6; color:var(--text-body); max-width:460px;">Research-grade compounds for those who don't compromise. Sourced, tested, and documented — with a certificate of analysis in every shipment.</p>
-      <div style="display:flex; gap:12px; margin-top:30px;">
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;">
         <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="solid" on-click="{{ goCatalog }}" hint-size="170px,52px">Shop the catalog<i data-lucide="arrow-right" style="width:17px; height:17px; margin-left:8px;"></i></x-import>
         <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="ghost" on-click="{{ goJournal }}" hint-size="180px,52px">View testing standards</x-import>
       </div>
-      <div style="margin-top:34px; display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-faint); letter-spacing:0.04em;">
+      <div style="margin-top:34px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-faint); letter-spacing:0.04em;">
         <span>99.2% AVG PURITY</span><span>·</span><span>1,400+ COAs ISSUED</span><span>·</span><span>SHIPPED FROM USA</span>
       </div>
     </div>
@@ -55,7 +61,7 @@
 
   <!-- Trust strip -->
   <section style="border-top:1px solid var(--border-hairline); border-bottom:1px solid var(--border-hairline); background:var(--surface-raised);">
-    <div style="max-width:var(--container-max); margin:0 auto; padding:24px 32px; display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;">
+    <div style="max-width:var(--container-max); margin:0 auto; padding:24px 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:24px;">
       <div style="display:flex; gap:12px; align-items:flex-start;">
         <i data-lucide="flask-conical" style="width:22px; height:22px; color:var(--moss-500); flex-shrink:0;"></i>
         <div><div style="font-size:var(--text-sm); font-weight:600; color:var(--text-strong);">99%+ purity</div><div style="font-size:var(--text-xs); color:var(--text-muted);">Verified by mass spec</div></div>
@@ -77,14 +83,14 @@
 
   <!-- Featured compounds -->
   <section style="max-width:var(--container-max); margin:0 auto; padding:80px 32px;">
-    <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px;">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between; margin-bottom:28px;">
       <div>
         <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint); margin-bottom:6px;">The catalog</div>
         <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; color:var(--ink-900); margin:0;">Curated compounds</h2>
       </div>
       <a href="Catalog.dc.html" style="font-size:var(--text-sm); font-weight:600; color:var(--moss-600); text-decoration:none; display:inline-flex; align-items:center; gap:6px;" style-hover="color:var(--moss-500);">View all<i data-lucide="arrow-right" style="width:15px; height:15px;"></i></a>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
 
       <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
         <div style="position:relative;">
@@ -140,7 +146,7 @@
 
   <!-- The standard (dark editorial) -->
   <section style="background:var(--ink-900); color:var(--bone-100);">
-    <div style="max-width:var(--container-max); margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;">
+    <div style="max-width:var(--container-max); margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:48px; align-items:center;">
       <div>
         <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--moss-400); margin-bottom:16px;">The standard</div>
         <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; line-height:1.1; color:var(--bone-50); margin:0;">We test what we sell, and we show our work.</h2>
@@ -149,7 +155,7 @@
           <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="md" variant="accent" on-click="{{ goJournal }}" hint-size="170px,44px">Read our methodology</x-import>
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--border-on-dark); border:1px solid var(--border-on-dark); border-radius:var(--radius-lg); overflow:hidden;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1px; background:var(--border-on-dark); border:1px solid var(--border-on-dark); border-radius:var(--radius-lg); overflow:hidden;">
         <div style="background:var(--ink-800); padding:28px;">
           <div style="font-family:var(--font-mono); font-size:38px; font-weight:500; color:var(--bone-50); letter-spacing:-0.01em;">99.2%</div>
           <div style="font-size:var(--text-sm); color:var(--bone-400); margin-top:6px;">Average purity, HPLC-verified</div>
@@ -177,7 +183,7 @@
         <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint); margin-bottom:8px;">From lab to door</div>
         <h2 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; color:var(--ink-900); margin:0;">A documented chain of custody</h2>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:40px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:40px;">
         <div>
           <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--moss-600); letter-spacing:0.1em;">01</div>
           <div style="display:flex; align-items:center; gap:10px; margin-top:12px;"><i data-lucide="microscope" style="width:20px; height:20px; color:var(--ink-800);"></i><h3 style="font-family:var(--font-display); font-size:20px; font-weight:500; color:var(--ink-900); margin:0;">Sourced &amp; audited</h3></div>
@@ -201,7 +207,7 @@
   <section style="max-width:var(--container-max); margin:0 auto; padding:88px 32px; text-align:center;">
     <h2 style="font-family:var(--font-display); font-size:var(--text-display-l); font-weight:500; line-height:1.08; letter-spacing:-0.02em; color:var(--ink-900); margin:0 auto; max-width:640px;">Research deserves a supplier that documents everything.</h2>
     <p style="margin:20px auto 0; font-size:var(--text-lg); line-height:1.6; color:var(--text-body); max-width:520px;">Browse the catalog, or talk to us about wholesale and custom synthesis.</p>
-    <div style="display:flex; gap:12px; justify-content:center; margin-top:30px;">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:30px;">
       <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="solid" on-click="{{ goCatalog }}" hint-size="170px,52px">Shop the catalog<i data-lucide="arrow-right" style="width:17px; height:17px; margin-left:8px;"></i></x-import>
       <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="lg" variant="outline" hint-size="150px,52px">Contact wholesale</x-import>
     </div>
