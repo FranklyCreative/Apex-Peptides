@@ -496,6 +496,7 @@ function Checkbox({
   const cbId = id || autoId;
   const isControlled = checked !== undefined;
   const [internal, setInternal] = React.useState(!!defaultChecked);
+  const [focused, setFocused] = React.useState(false);
   const on = isControlled ? checked : internal;
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: cbId,
@@ -525,7 +526,16 @@ function Checkbox({
       width: 1,
       height: 1
     }
-  }, rest)), /*#__PURE__*/React.createElement("span", {
+  }, rest, {
+    onFocus: e => {
+      setFocused(true);
+      rest.onFocus?.(e);
+    },
+    onBlur: e => {
+      setFocused(false);
+      rest.onBlur?.(e);
+    }
+  })), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -534,9 +544,11 @@ function Checkbox({
       height: 20,
       flexShrink: 0,
       borderRadius: 'var(--radius-xs)',
-      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-strong)'}`,
+      border: `1.5px solid ${on || focused ? 'var(--accent)' : 'var(--border-strong)'}`,
       background: on ? 'var(--accent)' : 'var(--surface-card)',
-      transition: 'background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard)'
+      boxShadow: focused ? '0 0 0 3px var(--focus-ring)' : 'none',
+      outline: focused ? '2px solid transparent' : 'none',
+      transition: 'background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)'
     }
   }, on && /*#__PURE__*/React.createElement("svg", {
     width: "13",
@@ -670,6 +682,7 @@ function Radio({
   const rId = id || autoId;
   const isControlled = checked !== undefined;
   const [internal, setInternal] = React.useState(!!defaultChecked);
+  const [focused, setFocused] = React.useState(false);
   const on = isControlled ? checked : internal;
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: rId,
@@ -701,7 +714,16 @@ function Radio({
       width: 1,
       height: 1
     }
-  }, rest)), /*#__PURE__*/React.createElement("span", {
+  }, rest, {
+    onFocus: e => {
+      setFocused(true);
+      rest.onFocus?.(e);
+    },
+    onBlur: e => {
+      setFocused(false);
+      rest.onBlur?.(e);
+    }
+  })), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -710,9 +732,11 @@ function Radio({
       height: 20,
       flexShrink: 0,
       borderRadius: '50%',
-      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-strong)'}`,
+      border: `1.5px solid ${on || focused ? 'var(--accent)' : 'var(--border-strong)'}`,
       background: 'var(--surface-card)',
-      transition: 'border-color var(--dur-fast) var(--ease-standard)'
+      boxShadow: focused ? '0 0 0 3px var(--focus-ring)' : 'none',
+      outline: focused ? '2px solid transparent' : 'none',
+      transition: 'border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)'
     }
   }, on && /*#__PURE__*/React.createElement("span", {
     style: {
@@ -748,6 +772,7 @@ function Select({
     lg: 52
   };
   const h = heights[size] || heights.md;
+  const [focused, setFocused] = React.useState(false);
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -772,19 +797,28 @@ function Select({
   }, /*#__PURE__*/React.createElement("select", _extends({
     id: selId
   }, rest, {
+    onFocus: e => {
+      setFocused(true);
+      rest.onFocus?.(e);
+    },
+    onBlur: e => {
+      setFocused(false);
+      rest.onBlur?.(e);
+    },
     style: {
       appearance: 'none',
       width: '100%',
       height: h,
       padding: '0 40px 0 12px',
       background: 'var(--surface-card)',
-      border: `1px solid ${error ? 'var(--danger)' : 'var(--border-default)'}`,
+      border: `1px solid ${error ? 'var(--danger)' : focused ? 'var(--accent)' : 'var(--border-default)'}`,
       borderRadius: 'var(--radius-sm)',
+      boxShadow: focused ? '0 0 0 3px var(--focus-ring)' : 'none',
+      transition: 'border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)',
       fontFamily: 'var(--font-sans)',
       fontSize: 'var(--text-base)',
       color: 'var(--text-strong)',
-      cursor: 'pointer',
-      outline: 'none'
+      cursor: 'pointer'
     }
   }), children), /*#__PURE__*/React.createElement("svg", {
     width: "16",
@@ -829,6 +863,7 @@ function Switch({
   const sId = id || autoId;
   const isControlled = checked !== undefined;
   const [internal, setInternal] = React.useState(!!defaultChecked);
+  const [focused, setFocused] = React.useState(false);
   const on = isControlled ? checked : internal;
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: sId,
@@ -859,7 +894,16 @@ function Switch({
       width: 1,
       height: 1
     }
-  }, rest)), /*#__PURE__*/React.createElement("span", {
+  }, rest, {
+    onFocus: e => {
+      setFocused(true);
+      rest.onFocus?.(e);
+    },
+    onBlur: e => {
+      setFocused(false);
+      rest.onBlur?.(e);
+    }
+  })), /*#__PURE__*/React.createElement("span", {
     style: {
       position: 'relative',
       width: 40,
@@ -867,7 +911,9 @@ function Switch({
       flexShrink: 0,
       borderRadius: 'var(--radius-pill)',
       background: on ? 'var(--accent)' : 'var(--bone-300)',
-      transition: 'background var(--dur-base) var(--ease-standard)'
+      boxShadow: focused ? '0 0 0 3px var(--focus-ring)' : 'none',
+      outline: focused ? '2px solid transparent' : 'none',
+      transition: 'background var(--dur-base) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
