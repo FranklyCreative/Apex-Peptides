@@ -1,0 +1,151 @@
+/* Apex Peptides — High-contrast theme layer
+ * Preserves the default muted bone-and-stone editorial palette while providing
+ * an OS-driven (prefers-contrast: more) and user-toggled (data-contrast="high")
+ * WCAG 2.2 AA presentation (SC 1.4.3 Technique G174 & SC 1.4.11 Technique G209),
+ * plus Windows High Contrast Mode (forced-colors: active) boundary rules.
+ */
+
+:root {
+  /* Component tokens — defaults match the original editorial palette */
+  --badge-warning-fg: var(--amber-500);
+  --badge-warning-bg: #F6ECD9;
+  --badge-warning-bd: #E7CE9E;
+
+  --badge-danger-fg: var(--brick-500);
+  --badge-danger-bg: #F4DED9;
+  --badge-danger-bd: #E3B4AC;
+
+  --badge-brass-fg: var(--brass-600);
+  --badge-brass-bg: #F3EAD3;
+  --badge-brass-bd: var(--brass-300);
+
+  --switch-track-off: var(--bone-300);
+  --switch-track-on: var(--accent);
+  --switch-track-border: transparent;
+  --switch-thumb: #FFFFFF;
+
+  --dv-olabel-color: rgba(19, 22, 20, 0.55);
+  --dv-next-color: rgba(19, 22, 20, 0.50);
+}
+
+/* Automatic OS high-contrast mode unless explicitly overridden to default */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="default"]) {
+    --text-muted: #363C37;
+    --text-faint: #4C534C;
+    --moss-400: #68B88E;
+
+    --border-hairline: rgba(26, 30, 27, 0.35);
+    --border-default: #595E58;
+    --border-strong: #262B27;
+    --border-on-dark: rgba(251, 250, 246, 0.55);
+
+    --focus-ring: #131614;
+
+    --badge-warning-fg: #7A4D09;
+    --badge-warning-bg: #FBF3E4;
+    --badge-warning-bd: #7A4D09;
+
+    --badge-danger-fg: #8B261D;
+    --badge-danger-bg: #FBECE9;
+    --badge-danger-bd: #8B261D;
+
+    --badge-brass-fg: #6B5320;
+    --badge-brass-bg: #FAF3E3;
+    --badge-brass-bd: #6B5320;
+
+    --switch-track-off: #595E58;
+    --switch-track-on: var(--moss-600);
+    --switch-track-border: var(--border-strong);
+    --switch-thumb: #FFFFFF;
+
+    --dv-olabel-color: var(--ink-800);
+    --dv-next-color: var(--ink-800);
+  }
+}
+
+/* Explicit user-toggled high-contrast mode */
+:root[data-contrast="high"] {
+  --text-muted: #363C37;
+  --text-faint: #4C534C;
+  --moss-400: #68B88E;
+
+  --border-hairline: rgba(26, 30, 27, 0.35);
+  --border-default: #595E58;
+  --border-strong: #262B27;
+  --border-on-dark: rgba(251, 250, 246, 0.55);
+
+  --focus-ring: #131614;
+
+  --badge-warning-fg: #7A4D09;
+  --badge-warning-bg: #FBF3E4;
+  --badge-warning-bd: #7A4D09;
+
+  --badge-danger-fg: #8B261D;
+  --badge-danger-bg: #FBECE9;
+  --badge-danger-bd: #8B261D;
+
+  --badge-brass-fg: #6B5320;
+  --badge-brass-bg: #FAF3E3;
+  --badge-brass-bd: #6B5320;
+
+  --switch-track-off: #595E58;
+  --switch-track-on: var(--moss-600);
+  --switch-track-border: var(--border-strong);
+  --switch-thumb: #FFFFFF;
+
+  --dv-olabel-color: var(--ink-800);
+  --dv-next-color: var(--ink-800);
+}
+
+/* Keyboard focus indicator for the contrast toggle and controls */
+.apx-contrast-toggle:focus-visible,
+:root[data-contrast="high"] :is(a, button, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="default"]) :is(a, button, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Windows High Contrast Mode / Forced Colors support */
+@media (forced-colors: active) {
+  :root {
+    --border-hairline: CanvasText;
+    --border-default: ButtonBorder;
+    --border-strong: CanvasText;
+    --border-on-dark: CanvasText;
+    --focus-ring: Highlight;
+    --switch-track-border: ButtonBorder;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="switch"],
+  [role="tab"],
+  .apx-btn,
+  .apx-contrast-toggle {
+    forced-color-adjust: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .apx-btn,
+  .apx-contrast-toggle {
+    border: 1px solid ButtonBorder !important;
+  }
+
+  :is(button, a, input, select, textarea, [tabindex], [role="switch"], [role="tab"]):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
