@@ -489,6 +489,7 @@ function Checkbox({
   disabled,
   id,
   onChange,
+  className,
   style,
   ...rest
 }) {
@@ -500,6 +501,7 @@ function Checkbox({
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: cbId,
     style: {
+      position: 'relative',
       display: 'inline-flex',
       alignItems: 'center',
       gap: 10,
@@ -513,6 +515,7 @@ function Checkbox({
   }, /*#__PURE__*/React.createElement("input", _extends({
     id: cbId,
     type: "checkbox",
+    className: className ? `ap-control-input ${className}` : 'ap-control-input',
     checked: on,
     disabled: disabled,
     onChange: e => {
@@ -521,11 +524,18 @@ function Checkbox({
     },
     style: {
       position: 'absolute',
-      opacity: 0,
       width: 1,
-      height: 1
+      height: 1,
+      padding: 0,
+      margin: -1,
+      overflow: 'hidden',
+      clip: 'rect(0, 0, 0, 0)',
+      clipPath: 'inset(50%)',
+      whiteSpace: 'nowrap',
+      border: 0
     }
   }, rest)), /*#__PURE__*/React.createElement("span", {
+    className: "ap-control-indicator",
     style: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -663,6 +673,7 @@ function Radio({
   name,
   value,
   onChange,
+  className,
   style,
   ...rest
 }) {
@@ -674,6 +685,7 @@ function Radio({
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: rId,
     style: {
+      position: 'relative',
       display: 'inline-flex',
       alignItems: 'center',
       gap: 10,
@@ -687,6 +699,7 @@ function Radio({
   }, /*#__PURE__*/React.createElement("input", _extends({
     id: rId,
     type: "radio",
+    className: className ? `ap-control-input ${className}` : 'ap-control-input',
     name: name,
     value: value,
     checked: on,
@@ -697,11 +710,18 @@ function Radio({
     },
     style: {
       position: 'absolute',
-      opacity: 0,
       width: 1,
-      height: 1
+      height: 1,
+      padding: 0,
+      margin: -1,
+      overflow: 'hidden',
+      clip: 'rect(0, 0, 0, 0)',
+      clipPath: 'inset(50%)',
+      whiteSpace: 'nowrap',
+      border: 0
     }
   }, rest)), /*#__PURE__*/React.createElement("span", {
+    className: "ap-control-indicator",
     style: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -783,8 +803,7 @@ function Select({
       fontFamily: 'var(--font-sans)',
       fontSize: 'var(--text-base)',
       color: 'var(--text-strong)',
-      cursor: 'pointer',
-      outline: 'none'
+      cursor: 'pointer'
     }
   }), children), /*#__PURE__*/React.createElement("svg", {
     width: "16",
@@ -822,6 +841,7 @@ function Switch({
   disabled,
   id,
   onChange,
+  className,
   style,
   ...rest
 }) {
@@ -833,6 +853,7 @@ function Switch({
   return /*#__PURE__*/React.createElement("label", {
     htmlFor: sId,
     style: {
+      position: 'relative',
       display: 'inline-flex',
       alignItems: 'center',
       gap: 12,
@@ -847,6 +868,7 @@ function Switch({
     id: sId,
     type: "checkbox",
     role: "switch",
+    className: className ? `ap-control-input ${className}` : 'ap-control-input',
     checked: on,
     disabled: disabled,
     onChange: e => {
@@ -855,11 +877,18 @@ function Switch({
     },
     style: {
       position: 'absolute',
-      opacity: 0,
       width: 1,
-      height: 1
+      height: 1,
+      padding: 0,
+      margin: -1,
+      overflow: 'hidden',
+      clip: 'rect(0, 0, 0, 0)',
+      clipPath: 'inset(50%)',
+      whiteSpace: 'nowrap',
+      border: 0
     }
   }, rest)), /*#__PURE__*/React.createElement("span", {
+    className: "ap-control-indicator",
     style: {
       position: 'relative',
       width: 40,
