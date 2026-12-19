@@ -114,6 +114,15 @@
     .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
       padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
       border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    .apx-skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;
+      overflow:hidden;white-space:nowrap}
+    .apx-skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;
+      overflow:visible;z-index:2147483647;padding:10px 16px;background:#131614;
+      color:#FBFAF6;font:600 14px/1.2 'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;
+      text-decoration:none;border-radius:6px;outline:2px solid #4E8A6B;outline-offset:2px;
+      box-shadow:0 4px 12px rgba(0,0,0,.25)}
+    #main-content:focus{outline:none}
+    #main-content:focus-visible{outline:2px solid #2F6B4F;outline-offset:-2px}
     /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts \u2014 keep both
        in sync until dc-runtime regains a build step. */
     @media print {
@@ -147,7 +156,26 @@
       return s;
     }
   }
+  function ensureDocumentMetadata(doc = document) {
+    if (doc.documentElement && !doc.documentElement.getAttribute("lang")?.trim()) {
+      doc.documentElement.lang = "en";
+    }
+    const existingTitle = doc.querySelector("title");
+    if (!existingTitle || !existingTitle.textContent?.trim()) {
+      const fallbackTitle = dcNameFromPath(location.pathname);
+      if (existingTitle) {
+        existingTitle.textContent = fallbackTitle;
+      } else if (doc.head) {
+        const titleEl = doc.createElement("title");
+        titleEl.textContent = fallbackTitle;
+        doc.head.appendChild(titleEl);
+      } else {
+        doc.title = fallbackTitle;
+      }
+    }
+  }
   function boot(runtime, doc = document) {
+    ensureDocumentMetadata(doc);
     const parsed = parseDcDocument(doc);
     if (!parsed) return null;
     const React = getReact();
