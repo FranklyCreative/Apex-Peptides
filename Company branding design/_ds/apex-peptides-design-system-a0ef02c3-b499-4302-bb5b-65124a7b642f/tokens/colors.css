@@ -45,17 +45,19 @@
   --surface-inverse: var(--ink-900);
 
   /* Text */
-  --text-strong:  var(--ink-900);
-  --text-body:    var(--ink-700);
-  --text-muted:   var(--ink-400);
-  --text-faint:   var(--stone-500);
-  --text-on-dark: var(--bone-50);
-  --text-accent:  var(--moss-600);
+  --text-strong:         var(--ink-900);
+  --text-body:           var(--ink-700);
+  --text-muted:          #525951;
+  --text-faint:          #665E4D;
+  --text-on-dark:        var(--bone-50);
+  --text-accent:         var(--moss-600);
+  --text-accent-on-dark: #5B9E7B;
 
   /* Lines & borders */
   --border-hairline: rgba(26, 30, 27, 0.10);
   --border-default:  rgba(26, 30, 27, 0.16);
   --border-strong:   rgba(26, 30, 27, 0.30);
+  --border-control:  #767B73;
   --border-on-dark:  rgba(245, 242, 234, 0.16);
 
   /* Interactive / accent */
@@ -76,5 +78,5 @@
   --info:    var(--slate-500);
 
   /* Focus ring */
-  --focus-ring: rgba(47, 107, 79, 0.45);
+  --focus-ring: rgba(47, 107, 79, 0.78);
 }
