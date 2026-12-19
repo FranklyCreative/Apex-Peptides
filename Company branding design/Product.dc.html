@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,12 @@
 <style>
   html, body { margin: 0; padding: 0; }
   ::selection { background: var(--moss-200); }
+  @media (max-width: 720px) {
+    body { overflow-x: hidden; }
+    header > div { height: auto !important; flex-wrap: wrap; padding: 12px 20px !important; row-gap: 6px; }
+    header nav { order: 3; width: 100%; gap: 20px !important; }
+    footer > div { grid-template-columns: 1fr 1fr !important; }
+  }
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
@@ -22,12 +28,13 @@
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" active="catalog" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
 
+  <main id="main-content" tabindex="-1">
   <div style="max-width:var(--container-max); margin:0 auto; padding:28px 32px 80px;">
     <a href="Catalog.dc.html" style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:var(--text-sm); font-weight:500; text-decoration:none; margin-bottom:22px;" style-hover="color:var(--text-strong);">
       <i data-lucide="arrow-left" style="width:16px; height:16px;"></i>Back to catalog
     </a>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:start;">
 
       <!-- Visual -->
       <div style="position:sticky; top:88px; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card);">
@@ -50,7 +57,7 @@
         <h1 style="font-family:var(--font-display); font-size:var(--text-display-m); font-weight:500; letter-spacing:-0.01em; color:var(--ink-900); margin:0;">BPC-157</h1>
         <p style="margin-top:6px; font-size:var(--text-lg); color:var(--text-muted);">Body Protection Compound</p>
 
-        <div style="display:flex; gap:32px; margin-top:20px; padding:16px 0; border-top:1px solid var(--border-hairline); border-bottom:1px solid var(--border-hairline);">
+        <div style="display:flex; flex-wrap:wrap; gap:24px 32px; margin-top:20px; padding:16px 0; border-top:1px solid var(--border-hairline); border-bottom:1px solid var(--border-hairline);">
           <div><div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint);">Purity</div><div style="font-family:var(--font-mono); font-size:var(--text-base); font-weight:500; color:var(--text-strong); margin-top:3px;">99.2%</div></div>
           <div><div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint);">Net weight</div><div style="font-family:var(--font-mono); font-size:var(--text-base); font-weight:500; color:var(--text-strong); margin-top:3px;">5 mg</div></div>
           <div><div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint);">Form</div><div style="font-family:var(--font-mono); font-size:var(--text-base); font-weight:500; color:var(--text-strong); margin-top:3px;">Lyophilized</div></div>
@@ -93,6 +100,7 @@
 
     </div>
   </div>
+  </main>
 
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
 

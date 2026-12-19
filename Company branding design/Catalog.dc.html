@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,12 @@
 <style>
   html, body { margin: 0; padding: 0; }
   ::selection { background: var(--moss-200); }
+  @media (max-width: 720px) {
+    body { overflow-x: hidden; }
+    header > div { height: auto !important; flex-wrap: wrap; padding: 12px 20px !important; row-gap: 6px; }
+    header nav { order: 3; width: 100%; gap: 20px !important; }
+    footer > div { grid-template-columns: 1fr 1fr !important; }
+  }
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
@@ -22,6 +28,7 @@
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" active="catalog" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
 
+  <main id="main-content" tabindex="-1">
   <!-- Page header -->
   <section style="max-width:var(--container-max); margin:0 auto; padding:56px 32px 24px;">
     <div style="font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--text-faint); margin-bottom:8px;">Catalog</div>
@@ -48,7 +55,7 @@
 
   <!-- Grid -->
   <section style="max-width:var(--container-max); margin:0 auto; padding:0 32px 80px;">
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
       <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
         <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
           <div style="position:relative;">
@@ -74,6 +81,7 @@
       </sc-for>
     </div>
   </section>
+  </main>
 
   <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
 
