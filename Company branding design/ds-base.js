@@ -2,7 +2,7 @@
 // base at the bound DS folder relative to this file (e.g. '_ds/<folder>' at
 // the project root, '../_ds/<folder>' one level down) — one line to edit.
 (() => {
-  const base = '_ds/apex-peptides-design-system-a0ef02c3-b499-4302-bb5b-65124a7b642f';
+  const base = '../_ds/apex-peptides-design-system-a0ef02c3-b499-4302-bb5b-65124a7b642f';
   for (const p of ["tokens/fonts.css","tokens/colors.css","tokens/typography.css","tokens/spacing.css","styles.css"]) {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.href = base + '/' + p;

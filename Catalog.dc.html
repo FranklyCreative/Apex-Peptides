@@ -37,17 +37,24 @@
 
   <!-- Filter + sort bar -->
   <section style="max-width:var(--container-max); margin:0 auto; padding:8px 32px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ true }}" hint-size="52px,28px">All</x-import>
-      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="88px,28px">Recovery</x-import>
-      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="88px,28px">Longevity</x-import>
-      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="88px,28px">Cognitive</x-import>
-      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="88px,28px">Metabolic</x-import>
+    <div role="group" aria-label="Filter compounds by category" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ isAll }}" on-click="{{ selectAll }}" hint-size="52px,28px">All</x-import>
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ isRecovery }}" on-click="{{ selectRecovery }}" hint-size="88px,28px">Recovery</x-import>
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ isLongevity }}" on-click="{{ selectLongevity }}" hint-size="88px,28px">Longevity</x-import>
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ isCognitive }}" on-click="{{ selectCognitive }}" hint-size="88px,28px">Cognitive</x-import>
+      <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" selected="{{ isMetabolic }}" on-click="{{ selectMetabolic }}" hint-size="88px,28px">Metabolic</x-import>
     </div>
     <div style="display:flex; align-items:center; gap:10px;">
       <span style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-faint); letter-spacing:0.04em;">{{ count }} COMPOUNDS</span>
-      <div style="display:flex; align-items:center; gap:6px; border:1px solid var(--border-default); border-radius:var(--radius-sm); padding:7px 12px; background:var(--surface-card); font-size:var(--text-sm); color:var(--text-body); cursor:pointer;">
-        <i data-lucide="arrow-up-down" style="width:14px; height:14px; color:var(--text-muted);"></i>Featured
+      <div style="position:relative; display:inline-flex; align-items:center;">
+        <i data-lucide="arrow-up-down" aria-hidden="true" style="position:absolute; left:10px; width:14px; height:14px; color:var(--text-muted); pointer-events:none;"></i>
+        <select aria-label="Sort compounds" class="apx-select-control" value="{{ sort }}" onChange="{{ setSort }}" style="appearance:none; border:1px solid var(--border-default); border-radius:var(--radius-sm); padding:7px 28px 7px 30px; background:var(--surface-card); font-family:var(--font-sans); font-size:var(--text-sm); color:var(--text-body); cursor:pointer;">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="purity-desc">Highest Purity</option>
+        </select>
+        <i data-lucide="chevron-down" aria-hidden="true" style="position:absolute; right:8px; width:14px; height:14px; color:var(--text-muted); pointer-events:none;"></i>
       </div>
     </div>
   </section>
@@ -56,7 +63,7 @@
   <section style="max-width:var(--container-max); margin:0 auto; padding:0 32px 80px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
       <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
-        <div onClick="{{ goProduct }}" style="cursor:pointer; overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;" style-hover="box-shadow:var(--shadow-md); transform:translateY(-2px);">
+        <article class="apx-card-interactive" style="overflow:hidden; border:1px solid var(--border-hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); background:var(--surface-card); display:flex; flex-direction:column;">
           <div style="position:relative;">
             <div style="width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 100% at 50% 0%, var(--bone-50), var(--bone-200));">
               <div style="position:relative; width:60px; height:124px; background:linear-gradient(100deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border:1px solid var(--border-default); border-radius:4px 4px 6px 6px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
@@ -71,12 +78,12 @@
             </sc-if>
           </div>
           <div style="padding:var(--space-4); display:flex; flex-direction:column; gap:4px; flex:1;">
-            <div style="display:flex; align-items:baseline; justify-content:space-between;"><span style="font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--text-strong);">{{ p.name }}</span><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">{{ p.mg }}</span></div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between;"><a href="Product.dc.html" class="apx-card-link" style="font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--text-strong);">{{ p.name }}</a><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">{{ p.mg }}</span></div>
             <span style="font-size:var(--text-sm); color:var(--text-muted);">{{ p.subtitle }}</span>
             <div style="display:flex; align-items:center; gap:8px; margin-top:4px;"><i data-lucide="shield-check" style="width:14px; height:14px; color:var(--moss-500);"></i><span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">{{ p.purity }} purity</span></div>
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;"><span style="font-size:var(--text-lg); font-weight:600; color:var(--text-strong);">{{ p.priceLabel }}</span><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="sm" variant="outline" on-click="{{ stopClick }}" hint-size="56px,34px">Add</x-import></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;"><span style="font-size:var(--text-lg); font-weight:600; color:var(--text-strong);">{{ p.priceLabel }}</span><x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Button" size="sm" variant="outline" on-click="{{ stopClick }}" style="position:relative; z-index:2;" hint-size="56px,34px">Add</x-import></div>
           </div>
-        </div>
+        </article>
       </sc-for>
     </div>
   </section>
@@ -87,6 +94,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  state = { category: 'All', sort: 'featured' };
   componentDidMount() { this.drawIcons(); }
   componentDidUpdate() { this.drawIcons(); }
   drawIcons() {
@@ -108,15 +116,41 @@ class Component extends DCLogic {
     };
   }
   renderVals() {
-    const products = [
-      { id: 'bpc-157', name: 'BPC-157', subtitle: 'Body Protection Compound', mg: '5 mg', price: 68, purity: '99.2%', best: true },
-      { id: 'tb-500', name: 'TB-500', subtitle: 'Thymosin Beta-4 fragment', mg: '5 mg', price: 92, purity: '98.9%', best: false },
-      { id: 'ghk-cu', name: 'GHK-Cu', subtitle: 'Copper tripeptide', mg: '50 mg', price: 74, purity: '99.0%', best: false },
-      { id: 'epithalon', name: 'Epithalon', subtitle: 'Telomerase tetrapeptide', mg: '10 mg', price: 58, purity: '98.7%', best: false },
-      { id: 'semax', name: 'Semax', subtitle: 'Heptapeptide', mg: '30 mg', price: 84, purity: '99.1%', best: false },
-      { id: 'mots-c', name: 'MOTS-c', subtitle: 'Mitochondrial peptide', mg: '10 mg', price: 96, purity: '98.5%', best: true },
+    const allProducts = [
+      { id: 'bpc-157', name: 'BPC-157', subtitle: 'Body Protection Compound', mg: '5 mg', price: 68, purity: '99.2%', purityNum: 99.2, category: 'Recovery', best: true },
+      { id: 'tb-500', name: 'TB-500', subtitle: 'Thymosin Beta-4 fragment', mg: '5 mg', price: 92, purity: '98.9%', purityNum: 98.9, category: 'Recovery', best: false },
+      { id: 'ghk-cu', name: 'GHK-Cu', subtitle: 'Copper tripeptide', mg: '50 mg', price: 74, purity: '99.0%', purityNum: 99.0, category: 'Longevity', best: false },
+      { id: 'epithalon', name: 'Epithalon', subtitle: 'Telomerase tetrapeptide', mg: '10 mg', price: 58, purity: '98.7%', purityNum: 98.7, category: 'Longevity', best: false },
+      { id: 'semax', name: 'Semax', subtitle: 'Heptapeptide', mg: '30 mg', price: 84, purity: '99.1%', purityNum: 99.1, category: 'Cognitive', best: false },
+      { id: 'mots-c', name: 'MOTS-c', subtitle: 'Mitochondrial peptide', mg: '10 mg', price: 96, purity: '98.5%', purityNum: 98.5, category: 'Metabolic', best: true },
     ].map(p => ({ ...p, priceLabel: '$' + p.price }));
-    return { ...this.site(), products, count: products.length };
+    const filtered = this.state.category === 'All'
+      ? allProducts.slice()
+      : allProducts.filter(p => p.category === this.state.category);
+    if (this.state.sort === 'price-asc') {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (this.state.sort === 'price-desc') {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (this.state.sort === 'purity-desc') {
+      filtered.sort((a, b) => b.purityNum - a.purityNum);
+    }
+    return {
+      ...this.site(),
+      products: filtered,
+      count: filtered.length,
+      sort: this.state.sort,
+      isAll: this.state.category === 'All',
+      isRecovery: this.state.category === 'Recovery',
+      isLongevity: this.state.category === 'Longevity',
+      isCognitive: this.state.category === 'Cognitive',
+      isMetabolic: this.state.category === 'Metabolic',
+      selectAll: () => this.setState({ category: 'All' }),
+      selectRecovery: () => this.setState({ category: 'Recovery' }),
+      selectLongevity: () => this.setState({ category: 'Longevity' }),
+      selectCognitive: () => this.setState({ category: 'Cognitive' }),
+      selectMetabolic: () => this.setState({ category: 'Metabolic' }),
+      setSort: (e) => this.setState({ sort: e.target.value }),
+    };
   }
 }
 </script>

@@ -86,8 +86,10 @@
         </div>
 
         <div style="margin-top:32px;">
-          <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tabs" items="{{ tabItems }}" value="{{ tab }}" onChange="{{ setTab }}" hint-size="100%,44px"></x-import>
-          <p style="margin-top:18px; font-size:var(--text-base); line-height:1.7; color:var(--text-body);">{{ tabBody }}</p>
+          <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tabs" id-prefix="product-tabs" items="{{ tabItems }}" value="{{ tab }}" onChange="{{ setTab }}" hint-size="100%,44px"></x-import>
+          <div role="tabpanel" id="{{ tabPanelId }}" aria-labelledby="{{ tabId }}" tabindex="0">
+            <p style="margin-top:18px; font-size:var(--text-base); line-height:1.7; color:var(--text-body);">{{ tabBody }}</p>
+          </div>
         </div>
       </div>
 
@@ -145,6 +147,8 @@ class Component extends DCLogic {
         { value: 'coa', label: 'Certificate of Analysis' },
         { value: 'research', label: 'Research' },
       ],
+      tabId: 'product-tabs-tab-' + this.state.tab,
+      tabPanelId: 'product-tabs-panel-' + this.state.tab,
       tabBody: tabBody[this.state.tab],
       setTab: (v) => this.setState({ tab: v }),
       inc: () => this.setState(s => ({ qty: s.qty + 1 })),
