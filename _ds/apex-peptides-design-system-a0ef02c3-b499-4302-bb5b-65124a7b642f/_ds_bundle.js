@@ -244,43 +244,53 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 /** Removable/selectable descriptor chip (e.g. filters, ingredients). */
 function Tag({
   selected = false,
+  interactive = false,
   onRemove,
+  onClick,
   children,
   style,
+  className,
   ...rest
 }) {
-  return /*#__PURE__*/React.createElement("span", _extends({
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 6,
-      padding: '5px 10px',
-      fontFamily: 'var(--font-sans)',
-      fontSize: 'var(--text-sm)',
-      fontWeight: 'var(--weight-medium)',
-      lineHeight: 1.2,
-      borderRadius: 'var(--radius-pill)',
-      color: selected ? 'var(--accent-contrast)' : 'var(--text-body)',
-      background: selected ? 'var(--accent)' : 'var(--surface-card)',
-      border: `1px solid ${selected ? 'var(--accent)' : 'var(--border-default)'}`,
-      cursor: rest.onClick ? 'pointer' : 'default',
-      ...style
-    }
-  }, rest), children, onRemove && /*#__PURE__*/React.createElement("button", {
+  const isInteractive = Boolean(interactive || onClick);
+  const baseStyle = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    padding: '5px 10px',
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-sm)',
+    fontWeight: 'var(--weight-medium)',
+    lineHeight: 1.2,
+    borderRadius: 'var(--radius-pill)',
+    color: selected ? 'var(--accent-contrast)' : 'var(--text-body)',
+    background: selected ? 'var(--accent)' : 'var(--surface-card)',
+    border: `1px solid ${selected ? 'var(--accent)' : 'var(--border-default)'}`,
+    cursor: isInteractive ? 'pointer' : 'default',
+    ...style
+  };
+  const removeBtn = onRemove && /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-label": "Remove",
+    className: "apx-tag-remove",
     onClick: e => {
       e.stopPropagation();
       onRemove(e);
     },
     style: {
       display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: 24,
+      minHeight: 24,
+      margin: '-4px -6px -4px 0',
       border: 'none',
       background: 'none',
       padding: 0,
+      borderRadius: 'var(--radius-pill)',
       cursor: 'pointer',
       color: 'inherit',
-      opacity: 0.7
+      opacity: 0.75
     }
   }, /*#__PURE__*/React.createElement("svg", {
     width: "13",
@@ -289,10 +299,46 @@ function Tag({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "2",
-    strokeLinecap: "round"
+    strokeLinecap: "round",
+    "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M18 6 6 18M6 6l12 12"
-  }))));
+  })));
+  if (isInteractive && !onRemove) {
+    return /*#__PURE__*/React.createElement("button", _extends({
+      type: "button",
+      "aria-pressed": selected,
+      onClick: onClick,
+      className: className ? `apx-tag ${className}` : 'apx-tag',
+      style: baseStyle
+    }, rest), children);
+  }
+  if (isInteractive && onRemove) {
+    return /*#__PURE__*/React.createElement("span", {
+      className: className ? `apx-tag-group ${className}` : 'apx-tag-group',
+      style: baseStyle
+    }, /*#__PURE__*/React.createElement("button", _extends({
+      type: "button",
+      "aria-pressed": selected,
+      onClick: onClick,
+      className: "apx-tag",
+      style: {
+        border: 'none',
+        background: 'none',
+        padding: 0,
+        margin: 0,
+        font: 'inherit',
+        color: 'inherit',
+        cursor: 'pointer',
+        display: 'inline-flex',
+        alignItems: 'center'
+      }
+    }, rest), children), removeBtn);
+  }
+  return /*#__PURE__*/React.createElement("span", _extends({
+    className: className ? `apx-tag ${className}` : 'apx-tag',
+    style: baseStyle
+  }, rest), children, removeBtn);
 }
 Object.assign(__ds_scope, { Tag });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/data/Tag.jsx", error: String((e && e.message) || e) }); }
@@ -300,7 +346,7 @@ Object.assign(__ds_scope, { Tag });
 // components/feedback/Dialog.jsx
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/** Centered modal dialog with scrim. Render conditionally on `open`. */
+/** Centered modal dialog backed by native HTML <dialog>.showModal(). */
 function Dialog({
   open,
   onClose,
@@ -309,48 +355,91 @@ function Dialog({
   width = 480,
   children,
   style,
+  className,
   ...rest
 }) {
-  React.useEffect(() => {
-    if (!open) return;
-    const onKey = e => {
-      if (e.key === 'Escape') onClose?.();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
-  if (!open) return null;
-  return /*#__PURE__*/React.createElement("div", {
-    onClick: onClose,
-    style: {
-      position: 'fixed',
-      inset: 0,
-      zIndex: 1000,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: 'var(--space-5)',
-      background: 'rgba(19, 22, 20, 0.44)',
-      backdropFilter: 'blur(2px)',
-      animation: 'apxFade var(--dur-base) var(--ease-standard)'
+  const dialogRef = React.useRef(null);
+  const triggerRef = React.useRef(null);
+  const closingFromPropRef = React.useRef(false);
+  const onCloseRef = React.useRef(onClose);
+  onCloseRef.current = onClose;
+  const titleId = React.useId();
+
+  const restoreFocus = React.useCallback(() => {
+    const prev = triggerRef.current;
+    triggerRef.current = null;
+    if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
+      prev.focus();
     }
-  }, /*#__PURE__*/React.createElement("div", _extends({
-    role: "dialog",
-    "aria-modal": "true",
-    onClick: e => e.stopPropagation(),
+  }, []);
+
+  React.useEffect(() => {
+    const el = dialogRef.current;
+    if (!el) return;
+    const handleNativeClose = () => {
+      restoreFocus();
+      if (!closingFromPropRef.current) {
+        onCloseRef.current?.();
+      }
+    };
+    el.addEventListener('close', handleNativeClose);
+    return () => {
+      el.removeEventListener('close', handleNativeClose);
+    };
+  }, [restoreFocus]);
+
+  React.useEffect(() => {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (open) {
+      if (!el.open) {
+        triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        if (typeof el.showModal === 'function') {
+          el.showModal();
+        } else {
+          el.setAttribute('open', '');
+        }
+      }
+    } else if (el.open) {
+      closingFromPropRef.current = true;
+      el.close();
+      closingFromPropRef.current = false;
+      restoreFocus();
+    }
+  }, [open, restoreFocus]);
+
+  React.useEffect(() => {
+    return () => {
+      const el = dialogRef.current;
+      if (el && el.open) {
+        closingFromPropRef.current = true;
+        el.close();
+        closingFromPropRef.current = false;
+      }
+      restoreFocus();
+    };
+  }, [restoreFocus]);
+
+  const widthCss = typeof width === 'number' ? `${width}px` : width;
+
+  return /*#__PURE__*/React.createElement("dialog", _extends({
+    ref: dialogRef,
+    className: className ? `apx-dialog ${className}` : 'apx-dialog',
+    "aria-labelledby": title ? titleId : undefined,
+    onClick: e => {
+      if (e.target === dialogRef.current) {
+        onClose?.();
+      }
+    },
     style: {
-      width: '100%',
-      maxWidth: width,
-      background: 'var(--surface-raised)',
-      border: '1px solid var(--border-hairline)',
-      borderRadius: 'var(--radius-lg)',
-      boxShadow: 'var(--shadow-lg)',
-      fontFamily: 'var(--font-sans)',
-      overflow: 'hidden',
-      animation: 'apxRise var(--dur-base) var(--ease-out)',
+      ['--apx-dialog-width']: widthCss,
       ...style
     }
-  }, rest), title && /*#__PURE__*/React.createElement("div", {
+  }, rest), open && /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: '100%'
+    }
+  }, title && /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -358,6 +447,7 @@ function Dialog({
       padding: 'var(--space-5) var(--space-5) var(--space-3)'
     }
   }, /*#__PURE__*/React.createElement("h2", {
+    id: titleId,
     style: {
       margin: 0,
       fontFamily: 'var(--font-display)',
@@ -368,6 +458,7 @@ function Dialog({
   }, title), /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-label": "Close",
+    className: "apx-icon-target",
     onClick: onClose,
     style: {
       border: 'none',
@@ -375,7 +466,12 @@ function Dialog({
       cursor: 'pointer',
       color: 'var(--text-muted)',
       display: 'inline-flex',
-      padding: 4
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: 28,
+      minHeight: 28,
+      padding: 4,
+      borderRadius: 'var(--radius-sm)'
     }
   }, /*#__PURE__*/React.createElement("svg", {
     width: "20",
@@ -384,7 +480,8 @@ function Dialog({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "1.75",
-    strokeLinecap: "round"
+    strokeLinecap: "round",
+    "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M18 6 6 18M6 6l12 12"
   })))), /*#__PURE__*/React.createElement("div", {
@@ -403,14 +500,14 @@ function Dialog({
       borderTop: '1px solid var(--border-hairline)',
       background: 'var(--surface-sunken)'
     }
-  }, footer)), /*#__PURE__*/React.createElement("style", null, `@keyframes apxFade{from{opacity:0}to{opacity:1}}@keyframes apxRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`));
+  }, footer)));
 }
 Object.assign(__ds_scope, { Dialog });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Dialog.jsx", error: String((e && e.message) || e) }); }
 
 // components/feedback/Tooltip.jsx
 try { (() => {
-/** Hover/focus tooltip. Wraps a single child trigger. */
+/** Hover/focus tooltip backed by the HTML Popover API (top-layer, hoverable, Escape-dismissible). */
 function Tooltip({
   label,
   side = 'top',
@@ -418,62 +515,146 @@ function Tooltip({
   style
 }) {
   const [show, setShow] = React.useState(false);
-  const pos = {
-    top: {
-      bottom: '100%',
-      left: '50%',
-      transform: 'translateX(-50%)',
-      marginBottom: 8
-    },
-    bottom: {
-      top: '100%',
-      left: '50%',
-      transform: 'translateX(-50%)',
-      marginTop: 8
-    },
-    left: {
-      right: '100%',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      marginRight: 8
-    },
-    right: {
-      left: '100%',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      marginLeft: 8
+  const [coords, setCoords] = React.useState({
+    top: 0,
+    left: 0
+  });
+  const tipId = React.useId();
+  const triggerRef = React.useRef(null);
+  const tipRef = React.useRef(null);
+  const hideTimerRef = React.useRef(null);
+
+  const clearHideTimer = React.useCallback(() => {
+    if (hideTimerRef.current !== null) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
     }
-  };
+  }, []);
+
+  const openTip = React.useCallback(() => {
+    clearHideTimer();
+    setShow(true);
+  }, [clearHideTimer]);
+
+  const scheduleClose = React.useCallback(() => {
+    clearHideTimer();
+    hideTimerRef.current = setTimeout(() => {
+      hideTimerRef.current = null;
+      setShow(false);
+    }, 120);
+  }, [clearHideTimer]);
+
+  const closeImmediate = React.useCallback(() => {
+    clearHideTimer();
+    setShow(false);
+  }, [clearHideTimer]);
+
+  const updatePosition = React.useCallback(() => {
+    const triggerEl = triggerRef.current;
+    const tipEl = tipRef.current;
+    if (!triggerEl || !tipEl) return;
+    const tr = triggerEl.getBoundingClientRect();
+    const tp = tipEl.getBoundingClientRect();
+    const gap = 8;
+    let top = 0;
+    let left = 0;
+    if (side === 'bottom') {
+      top = tr.bottom + gap;
+      left = tr.left + tr.width / 2 - tp.width / 2;
+    } else if (side === 'left') {
+      top = tr.top + tr.height / 2 - tp.height / 2;
+      left = tr.left - tp.width - gap;
+    } else if (side === 'right') {
+      top = tr.top + tr.height / 2 - tp.height / 2;
+      left = tr.right + gap;
+    } else {
+      top = tr.top - tp.height - gap;
+      left = tr.left + tr.width / 2 - tp.width / 2;
+    }
+    const pad = 8;
+    left = Math.max(pad, Math.min(left, window.innerWidth - tp.width - pad));
+    top = Math.max(pad, Math.min(top, window.innerHeight - tp.height - pad));
+    setCoords({
+      top,
+      left
+    });
+  }, [side]);
+
+  React.useLayoutEffect(() => {
+    const tipEl = tipRef.current;
+    if (!tipEl) return;
+    if (!tipEl.hasAttribute('popover')) {
+      tipEl.setAttribute('popover', 'manual');
+    }
+    if (show) {
+      if (typeof tipEl.showPopover === 'function') {
+        try {
+          if (!tipEl.matches(':popover-open')) tipEl.showPopover();
+        } catch (_) {}
+      }
+      updatePosition();
+    } else if (typeof tipEl.hidePopover === 'function') {
+      try {
+        if (tipEl.matches(':popover-open')) tipEl.hidePopover();
+      } catch (_) {}
+    }
+  }, [show, updatePosition]);
+
+  React.useEffect(() => {
+    if (!show) return;
+    const onKeyDown = e => {
+      if (e.key === 'Escape') {
+        closeImmediate();
+      }
+    };
+    const onReposition = () => updatePosition();
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('scroll', onReposition, true);
+    window.addEventListener('resize', onReposition);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scroll', onReposition, true);
+      window.removeEventListener('resize', onReposition);
+    };
+  }, [show, closeImmediate, updatePosition]);
+
+  React.useEffect(() => () => clearHideTimer(), [clearHideTimer]);
+
+  const describedChild = /*#__PURE__*/React.isValidElement(children) ? /*#__PURE__*/React.cloneElement(children, {
+    'aria-describedby': children.props['aria-describedby'] ? `${children.props['aria-describedby']} ${tipId}` : tipId
+  }) : /*#__PURE__*/React.createElement("span", {
+    "aria-describedby": tipId,
+    tabIndex: 0
+  }, children);
+
   return /*#__PURE__*/React.createElement("span", {
+    ref: triggerRef,
     style: {
       position: 'relative',
       display: 'inline-flex',
       ...style
     },
-    onMouseEnter: () => setShow(true),
-    onMouseLeave: () => setShow(false),
-    onFocus: () => setShow(true),
-    onBlur: () => setShow(false)
-  }, children, show && /*#__PURE__*/React.createElement("span", {
-    role: "tooltip",
-    style: {
-      position: 'absolute',
-      zIndex: 900,
-      ...pos[side],
-      whiteSpace: 'nowrap',
-      pointerEvents: 'none',
-      padding: '6px 10px',
-      borderRadius: 'var(--radius-sm)',
-      background: 'var(--ink-900)',
-      color: 'var(--bone-50)',
-      fontFamily: 'var(--font-sans)',
-      fontSize: 'var(--text-xs)',
-      fontWeight: 'var(--weight-medium)',
-      letterSpacing: '0.01em',
-      boxShadow: 'var(--shadow-md)',
-      animation: 'apxTip var(--dur-fast) var(--ease-standard)'
+    onMouseEnter: openTip,
+    onMouseLeave: scheduleClose,
+    onFocus: openTip,
+    onBlur: e => {
+      if (triggerRef.current && triggerRef.current.contains(e.relatedTarget)) return;
+      if (tipRef.current && tipRef.current.contains(e.relatedTarget)) return;
+      closeImmediate();
     }
-  }, label, /*#__PURE__*/React.createElement("style", null, `@keyframes apxTip{from{opacity:0}to{opacity:1}}`)));
+  }, describedChild, /*#__PURE__*/React.createElement("span", {
+    ref: tipRef,
+    id: tipId,
+    role: "tooltip",
+    popover: "manual",
+    className: "apx-tooltip",
+    onMouseEnter: openTip,
+    onMouseLeave: scheduleClose,
+    style: {
+      top: coords.top,
+      left: coords.left
+    }
+  }, label));
 }
 Object.assign(__ds_scope, { Tooltip });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Tooltip.jsx", error: String((e && e.message) || e) }); }
@@ -889,11 +1070,13 @@ Object.assign(__ds_scope, { Switch });
 // components/layout/Card.jsx
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/** Surface container. `interactive` adds hover lift for clickable cards. */
+/** Surface container. `interactive` adds hover lift; renders native <a> or <button> when `href` or `onClick` is provided. */
 function Card({
   variant = 'default',
   interactive = false,
   padding = 'md',
+  as,
+  href,
   children,
   style,
   ...rest
@@ -924,7 +1107,13 @@ function Card({
     }
   };
   const v = variants[variant] || variants.default;
-  return /*#__PURE__*/React.createElement("div", _extends({
+  const tag = as || (href ? 'a' : interactive && rest.onClick ? 'button' : 'div');
+  const semanticProps = tag === 'button' ? {
+    type: 'button'
+  } : tag === 'a' ? {
+    href
+  } : {};
+  return /*#__PURE__*/React.createElement(tag, _extends({}, semanticProps, {
     onMouseEnter: () => interactive && setHover(true),
     onMouseLeave: () => interactive && setHover(false),
     style: {
@@ -934,6 +1123,17 @@ function Card({
       cursor: interactive ? 'pointer' : 'default',
       transform: hover ? 'translateY(-2px)' : 'none',
       boxShadow: hover ? 'var(--shadow-md)' : v.boxShadow,
+      ...(tag === 'button' ? {
+        textAlign: 'left',
+        width: '100%',
+        font: 'inherit',
+        color: 'inherit'
+      } : null),
+      ...(tag === 'a' ? {
+        textDecoration: 'none',
+        color: 'inherit',
+        display: 'block'
+      } : null),
       ...v,
       ...style
     }
@@ -1180,11 +1380,17 @@ function SiteHeader({
   const util = (name, label) => /*#__PURE__*/React.createElement("a", {
     href: "#",
     "aria-label": label,
+    className: "apx-header-util",
     onClick: e => onNav && e.preventDefault(),
     style: {
       color: 'var(--text-muted)',
       display: 'inline-flex',
-      textDecoration: 'none'
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: 24,
+      minHeight: 24,
+      textDecoration: 'none',
+      borderRadius: 'var(--radius-sm)'
     },
     onMouseEnter: e => e.currentTarget.style.color = 'var(--text-strong)',
     onMouseLeave: e => e.currentTarget.style.color = 'var(--text-muted)'
@@ -1249,6 +1455,7 @@ function SiteHeader({
     return /*#__PURE__*/React.createElement("a", {
       key: l.key,
       href: l.href ?? '#',
+      "aria-current": on ? 'page' : undefined,
       onClick: e => go(e, l),
       style: {
         fontSize: 'var(--text-sm)',
@@ -1299,22 +1506,44 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 /**
  * Underline tab strip. Controlled via `value`/`onChange` or uncontrolled.
- * items: [{ value, label }]
+ * items: [{ value, label, tabId?, panelId? }]
  */
 function Tabs({
   items = [],
   value,
   defaultValue,
   onChange,
+  idPrefix,
   style,
   ...rest
 }) {
+  const autoPrefix = React.useId();
+  const prefix = idPrefix || autoPrefix;
+  const tabRefs = React.useRef([]);
   const isControlled = value !== undefined;
   const [internal, setInternal] = React.useState(defaultValue ?? items[0]?.value);
   const active = isControlled ? value : internal;
   const select = v => {
     if (!isControlled) setInternal(v);
     onChange?.(v);
+  };
+  const onKeyDown = (e, idx) => {
+    if (!items.length) return;
+    let nextIdx = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % items.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + items.length) % items.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = items.length - 1;
+    }
+    if (nextIdx !== null) {
+      e.preventDefault();
+      select(items[nextIdx].value);
+      tabRefs.current[nextIdx]?.focus();
+    }
   };
   return /*#__PURE__*/React.createElement("div", _extends({
     role: "tablist",
@@ -1325,13 +1554,24 @@ function Tabs({
       fontFamily: 'var(--font-sans)',
       ...style
     }
-  }, rest), items.map(it => {
+  }, rest), items.map((it, idx) => {
     const on = it.value === active;
+    const tabId = it.tabId || `${prefix}-tab-${it.value}`;
+    const panelId = it.panelId || `${prefix}-panel-${it.value}`;
     return /*#__PURE__*/React.createElement("button", {
       key: it.value,
+      ref: el => {
+        tabRefs.current[idx] = el;
+      },
+      type: "button",
+      id: tabId,
       role: "tab",
+      className: "apx-tab",
       "aria-selected": on,
+      "aria-controls": panelId,
+      tabIndex: on ? 0 : -1,
       onClick: () => select(it.value),
+      onKeyDown: e => onKeyDown(e, idx),
       style: {
         position: 'relative',
         border: 'none',
@@ -1344,6 +1584,7 @@ function Tabs({
         transition: 'color var(--dur-fast) var(--ease-standard)'
       }
     }, it.label, /*#__PURE__*/React.createElement("span", {
+      "aria-hidden": "true",
       style: {
         position: 'absolute',
         left: 0,
@@ -1658,15 +1899,20 @@ function Header({
       alignItems: 'center',
       justifyContent: 'space-between'
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    onClick: () => onNav('home'),
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "#home",
+    onClick: e => {
+      e.preventDefault();
+      onNav('home');
+    },
     style: {
       cursor: 'pointer',
       fontFamily: 'var(--font-display)',
       fontWeight: 500,
       fontSize: 22,
       letterSpacing: '-0.01em',
-      color: 'var(--ink-900)'
+      color: 'var(--ink-900)',
+      textDecoration: 'none'
     }
   }, "Apex", /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1679,7 +1925,12 @@ function Header({
     }
   }, links.map(([label, key]) => /*#__PURE__*/React.createElement("a", {
     key: key,
-    onClick: () => onNav(key),
+    href: `#${key}`,
+    "aria-current": active === key ? 'page' : undefined,
+    onClick: e => {
+      e.preventDefault();
+      onNav(key);
+    },
     style: {
       cursor: 'pointer',
       fontSize: 'var(--text-sm)',
@@ -1788,6 +2039,7 @@ function Footer() {
     }
   }, items.map(i => /*#__PURE__*/React.createElement("a", {
     key: i,
+    href: "#",
     style: {
       fontSize: 'var(--text-sm)',
       color: 'var(--bone-200)',
@@ -1830,10 +2082,12 @@ function ProductTile({
   onAdd
 }) {
   return /*#__PURE__*/React.createElement(Card, {
+    as: "article",
     padding: "none",
     interactive: true,
-    onClick: () => onOpen(p),
+    className: "apx-card-interactive",
     style: {
+      position: 'relative',
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column'
@@ -1868,7 +2122,10 @@ function ProductTile({
       alignItems: 'baseline',
       justifyContent: 'space-between'
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "apx-card-link",
+    onClick: () => onOpen(p),
     style: {
       fontFamily: 'var(--font-display)',
       fontSize: 19,
@@ -1919,6 +2176,10 @@ function ProductTile({
   }, "$", p.price), /*#__PURE__*/React.createElement(Button, {
     size: "sm",
     variant: "outline",
+    style: {
+      position: 'relative',
+      zIndex: 2
+    },
     onClick: e => {
       e.stopPropagation();
       onAdd(p);
@@ -2065,8 +2326,15 @@ function Home({
       gap: 8
     }
   }, /*#__PURE__*/React.createElement(Tag, {
-    selected: true
-  }, "All"), /*#__PURE__*/React.createElement(Tag, null, "Recovery"), /*#__PURE__*/React.createElement(Tag, null, "Longevity"), /*#__PURE__*/React.createElement(Tag, null, "Cognitive"))), /*#__PURE__*/React.createElement("div", {
+    selected: true,
+    interactive: true
+  }, "All"), /*#__PURE__*/React.createElement(Tag, {
+    interactive: true
+  }, "Recovery"), /*#__PURE__*/React.createElement(Tag, {
+    interactive: true
+  }, "Longevity"), /*#__PURE__*/React.createElement(Tag, {
+    interactive: true
+  }, "Cognitive"))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
@@ -2227,9 +2495,21 @@ function Product({
   }, "$", p.price), /*#__PURE__*/React.createElement(Tooltip, {
     label: "Purity verified by independent HPLC + mass spec",
     side: "top"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-label": "Purity verification details",
+    className: "apx-icon-target",
     style: {
-      display: 'inline-flex'
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: 24,
+      minHeight: 24,
+      border: 'none',
+      background: 'none',
+      padding: 0,
+      cursor: 'pointer',
+      borderRadius: 'var(--radius-sm)'
     }
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "info",
@@ -2311,6 +2591,7 @@ function Product({
       marginTop: 32
     }
   }, /*#__PURE__*/React.createElement(Tabs, {
+    idPrefix: "kit-product-tabs",
     items: [{
       value: 'desc',
       label: 'Description'
@@ -2323,14 +2604,19 @@ function Product({
     }],
     value: tab,
     onChange: setTab
-  }), /*#__PURE__*/React.createElement("p", {
+  }), /*#__PURE__*/React.createElement("div", {
+    role: "tabpanel",
+    id: `kit-product-tabs-panel-${tab}`,
+    "aria-labelledby": `kit-product-tabs-tab-${tab}`,
+    tabIndex: 0
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       marginTop: 18,
       fontSize: 'var(--text-base)',
       lineHeight: 1.7,
       color: 'var(--text-body)'
     }
-  }, tabBody[tab])))));
+  }, tabBody[tab]))))));
 }
 Object.assign(window, {
   Product
