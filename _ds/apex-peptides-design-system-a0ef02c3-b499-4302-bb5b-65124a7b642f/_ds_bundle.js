@@ -8,6 +8,16 @@ const __ds_scope = {};
 
 (__ds_ns.__errors = __ds_ns.__errors || []);
 
+// Synchronously apply persisted contrast preference on script load
+try {
+  if (typeof document !== 'undefined' && typeof localStorage !== 'undefined') {
+    const savedContrast = localStorage.getItem('apex-contrast');
+    if (savedContrast === 'high' || savedContrast === 'default') {
+      document.documentElement.setAttribute('data-contrast', savedContrast);
+    }
+  }
+} catch (_) {}
+
 // components/actions/Button.jsx
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
@@ -199,19 +209,19 @@ function Badge({
       bd: 'var(--moss-200)'
     },
     warning: {
-      fg: 'var(--amber-500)',
-      bg: '#F6ECD9',
-      bd: '#E7CE9E'
+      fg: 'var(--badge-warning-fg, var(--amber-500))',
+      bg: 'var(--badge-warning-bg, #F6ECD9)',
+      bd: 'var(--badge-warning-bd, #E7CE9E)'
     },
     danger: {
-      fg: 'var(--brick-500)',
-      bg: '#F4DED9',
-      bd: '#E3B4AC'
+      fg: 'var(--badge-danger-fg, var(--brick-500))',
+      bg: 'var(--badge-danger-bg, #F4DED9)',
+      bd: 'var(--badge-danger-bd, #E3B4AC)'
     },
     brass: {
-      fg: 'var(--brass-600)',
-      bg: '#F3EAD3',
-      bd: 'var(--brass-300)'
+      fg: 'var(--badge-brass-fg, var(--brass-600))',
+      bg: 'var(--badge-brass-bg, #F3EAD3)',
+      bd: 'var(--badge-brass-bd, var(--brass-300))'
     }
   };
   const t = tones[tone] || tones.neutral;
@@ -866,18 +876,20 @@ function Switch({
       height: 24,
       flexShrink: 0,
       borderRadius: 'var(--radius-pill)',
-      background: on ? 'var(--accent)' : 'var(--bone-300)',
-      transition: 'background var(--dur-base) var(--ease-standard)'
+      background: on ? 'var(--switch-track-on, var(--accent))' : 'var(--switch-track-off, var(--bone-300))',
+      border: '1px solid var(--switch-track-border, transparent)',
+      boxSizing: 'border-box',
+      transition: 'background var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard)'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       position: 'absolute',
-      top: 3,
-      left: on ? 19 : 3,
+      top: 2,
+      left: on ? 18 : 2,
       width: 18,
       height: 18,
       borderRadius: '50%',
-      background: '#fff',
+      background: 'var(--switch-thumb, #fff)',
       boxShadow: 'var(--shadow-xs)',
       transition: 'left var(--dur-base) var(--ease-out)'
     }
@@ -1147,6 +1159,48 @@ function SiteHeader({
   ...rest
 }) {
   const iconRef = React.useRef(null);
+  const getInitialContrast = () => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const saved = window.localStorage.getItem('apex-contrast');
+      if (saved === 'high') return true;
+      if (saved === 'default') return false;
+    } catch (_) {}
+    if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-contrast') === 'high') {
+      return true;
+    }
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia('(prefers-contrast: more)').matches;
+    }
+    return false;
+  };
+  const [highContrast, setHighContrast] = React.useState(getInitialContrast);
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-contrast: more)');
+    const onChange = e => {
+      try {
+        const saved = window.localStorage.getItem('apex-contrast');
+        if (saved === 'high' || saved === 'default') return;
+      } catch (_) {}
+      setHighContrast(e.matches);
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+  }, []);
+  const toggleContrast = () => {
+    const next = !highContrast;
+    setHighContrast(next);
+    const val = next ? 'high' : 'default';
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-contrast', val);
+    }
+    try {
+      window.localStorage.setItem('apex-contrast', val);
+    } catch (_) {}
+  };
   React.useEffect(() => {
     if (typeof window !== 'undefined' && window.lucide && iconRef.current) {
       window.lucide.createIcons({
@@ -1267,7 +1321,45 @@ function SiteHeader({
       alignItems: 'center',
       gap: 18
     }
-  }, util('search', 'Search'), util('user', 'Account'), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "apx-contrast-toggle",
+    "aria-pressed": highContrast,
+    "aria-label": highContrast ? 'Disable high contrast mode' : 'Enable high contrast mode',
+    onClick: toggleContrast,
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      padding: '5px 10px',
+      borderRadius: 'var(--radius-sm)',
+      border: highContrast ? '1.5px solid #131614' : '1.5px solid #4C534C',
+      background: highContrast ? '#131614' : '#FFFFFF',
+      color: highContrast ? '#FBFAF6' : '#131614',
+      fontFamily: 'var(--font-sans)',
+      fontSize: 12,
+      fontWeight: 600,
+      lineHeight: 1.2,
+      cursor: 'pointer',
+      whiteSpace: 'nowrap',
+      transition: 'background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard)'
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "14",
+    height: "14",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "9"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 3a9 9 0 0 1 0 18z",
+    fill: "currentColor"
+  })), "High contrast"), util('search', 'Search'), util('user', 'Account'), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       display: 'inline-flex'
