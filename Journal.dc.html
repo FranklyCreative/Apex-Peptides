@@ -23,10 +23,7 @@
   }
 </style>
 </helmet>
-<div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
-
-  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
-  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" active="journal" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
+<x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.PageShell" active="journal" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,100vh">
 
   <article style="max-width:720px; margin:0 auto; padding:56px 32px 40px;">
 
@@ -56,7 +53,7 @@
   </figure>
 
   <!-- Body -->
-  <div style="max-width:720px; margin:44px auto 0; padding:0 32px;">
+  <div style="max-width:720px; margin:44px auto 0; padding:0 32px 56px;">
     <p style="margin:0 0 20px; font-size:1.0625rem; line-height:1.75; color:var(--text-body);">Every vial we ship is accompanied by a certificate of analysis — a one-page record of what an independent laboratory found when it tested that batch. It is the single most useful document in the box, and the one most often skimmed past. Here is how to read it.</p>
 
     <h2 style="font-family:var(--font-display); font-size:1.75rem; font-weight:500; letter-spacing:-0.01em; color:var(--ink-900); margin:40px 0 14px;">Identity comes before purity</h2>
@@ -94,11 +91,7 @@
     </div>
   </div>
 
-  <div style="margin-top:56px;">
-    <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
-  </div>
-
-</div>
+</x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {

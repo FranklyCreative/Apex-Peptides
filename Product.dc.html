@@ -23,10 +23,7 @@
   }
 </style>
 </helmet>
-<div style="min-height:100vh; background:var(--surface-page); color:var(--text-body); font-family:var(--font-sans);">
-
-  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.AnnounceBar" hint-size="100%,38px"></x-import>
-  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteHeader" active="catalog" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,68px"></x-import>
+<x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.PageShell" active="catalog" brand="{{ brandNode }}" on-nav="{{ nav }}" hint-size="100%,100vh">
 
   <div style="max-width:var(--container-max); margin:0 auto; padding:28px 32px 80px;">
     <a href="Catalog.dc.html" style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:var(--text-sm); font-weight:500; text-decoration:none; margin-bottom:22px;" style-hover="color:var(--text-strong);">
@@ -100,9 +97,7 @@
     </div>
   </div>
 
-  <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.SiteFooter" hint-size="100%,320px"></x-import>
-
-</div>
+</x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {

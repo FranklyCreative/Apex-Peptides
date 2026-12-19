@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"ApexPeptidesDesignSystem_a0ef02","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"IconButton","sourcePath":"components/actions/IconButton.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"AnnounceBar","sourcePath":"components/navigation/AnnounceBar.jsx"},{"name":"SiteFooter","sourcePath":"components/navigation/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/navigation/SiteHeader.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"e51ac0eb1bf4","components/actions/IconButton.jsx":"f0df91494bc2","components/data/Badge.jsx":"34400c58aba5","components/data/Tag.jsx":"835d051b0a5d","components/feedback/Dialog.jsx":"9fa2a630d38b","components/feedback/Tooltip.jsx":"4cf5532548f0","components/forms/Checkbox.jsx":"29589bea6d14","components/forms/Input.jsx":"db81857536b4","components/forms/Radio.jsx":"294a36278f29","components/forms/Select.jsx":"b5008ba61ef4","components/forms/Switch.jsx":"06a598eb5f14","components/layout/Card.jsx":"a418d851bbf4","components/media/Icon.jsx":"c29d70394eca","components/navigation/AnnounceBar.jsx":"8b189dc3b8a0","components/navigation/SiteFooter.jsx":"e4f678d89f7e","components/navigation/SiteHeader.jsx":"23a7eadeb287","components/navigation/Tabs.jsx":"699f7d809169","ui_kits/storefront/Cart.jsx":"d548f8f681f6","ui_kits/storefront/Chrome.jsx":"7cefc134ab8c","ui_kits/storefront/Home.jsx":"ad4e2447be1f","ui_kits/storefront/Product.jsx":"9680b5e8a60c","ui_kits/storefront/data.jsx":"4e4e34de76df"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"ApexPeptidesDesignSystem_a0ef02","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"IconButton","sourcePath":"components/actions/IconButton.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"AnnounceBar","sourcePath":"components/navigation/AnnounceBar.jsx"},{"name":"PageShell","sourcePath":"components/navigation/PageShell.jsx"},{"name":"SiteFooter","sourcePath":"components/navigation/SiteFooter.jsx"},{"name":"SiteHeader","sourcePath":"components/navigation/SiteHeader.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"e51ac0eb1bf4","components/actions/IconButton.jsx":"f0df91494bc2","components/data/Badge.jsx":"34400c58aba5","components/data/Tag.jsx":"835d051b0a5d","components/feedback/Dialog.jsx":"9fa2a630d38b","components/feedback/Tooltip.jsx":"4cf5532548f0","components/forms/Checkbox.jsx":"29589bea6d14","components/forms/Input.jsx":"db81857536b4","components/forms/Radio.jsx":"294a36278f29","components/forms/Select.jsx":"b5008ba61ef4","components/forms/Switch.jsx":"06a598eb5f14","components/layout/Card.jsx":"a418d851bbf4","components/media/Icon.jsx":"c29d70394eca","components/navigation/AnnounceBar.jsx":"8b189dc3b8a0","components/navigation/SiteFooter.jsx":"e4f678d89f7e","components/navigation/SiteHeader.jsx":"23a7eadeb287","components/navigation/Tabs.jsx":"699f7d809169","ui_kits/storefront/Cart.jsx":"d548f8f681f6","ui_kits/storefront/Chrome.jsx":"7cefc134ab8c","ui_kits/storefront/Home.jsx":"ad4e2447be1f","ui_kits/storefront/Product.jsx":"9680b5e8a60c","ui_kits/storefront/data.jsx":"4e4e34de76df"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -283,6 +283,7 @@ function Tag({
       opacity: 0.7
     }
   }, /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
     width: "13",
     height: "13",
     viewBox: "0 0 24 24",
@@ -378,6 +379,7 @@ function Dialog({
       padding: 4
     }
   }, /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
     width: "20",
     height: "20",
     viewBox: "0 0 24 24",
@@ -539,6 +541,7 @@ function Checkbox({
       transition: 'background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard)'
     }
   }, on && /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
     width: "13",
     height: "13",
     viewBox: "0 0 24 24",
@@ -787,6 +790,7 @@ function Select({
       outline: 'none'
     }
   }), children), /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
     width: "16",
     height: "16",
     viewBox: "0 0 24 24",
@@ -1088,8 +1092,11 @@ function SiteFooter({
       color: 'var(--bone-400)',
       marginBottom: 14
     }
-  }, col.title), /*#__PURE__*/React.createElement("div", {
+  }, col.title), /*#__PURE__*/React.createElement("ul", {
     style: {
+      listStyle: 'none',
+      margin: 0,
+      padding: 0,
       display: 'flex',
       flexDirection: 'column',
       gap: 9
@@ -1097,8 +1104,9 @@ function SiteFooter({
   }, col.items.map(item => {
     const label = typeof item === 'string' ? item : item.label;
     const href = typeof item === 'string' ? '#' : item.href ?? '#';
-    return /*#__PURE__*/React.createElement("a", {
-      key: label,
+    return /*#__PURE__*/React.createElement("li", {
+      key: label
+    }, /*#__PURE__*/React.createElement("a", {
       href: href,
       style: {
         fontSize: 'var(--text-sm)',
@@ -1109,7 +1117,7 @@ function SiteFooter({
       },
       onMouseEnter: e => e.currentTarget.style.color = 'var(--bone-50)',
       onMouseLeave: e => e.currentTarget.style.color = 'var(--bone-200)'
-    }, label);
+    }, label));
   }))))), /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 'var(--container-max)',
@@ -1190,6 +1198,7 @@ function SiteHeader({
     onMouseLeave: e => e.currentTarget.style.color = 'var(--text-muted)'
   }, /*#__PURE__*/React.createElement("i", {
     "data-lucide": name,
+    "aria-hidden": "true",
     style: {
       width: 19,
       height: 19
@@ -1240,6 +1249,7 @@ function SiteHeader({
       color: 'var(--moss-500)'
     }
   }, "\xB7"), "Peptides")), /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "Primary",
     style: {
       display: 'flex',
       gap: 30
@@ -1293,6 +1303,76 @@ function SiteHeader({
 }
 Object.assign(__ds_scope, { SiteHeader });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/SiteHeader.jsx", error: String((e && e.message) || e) }); }
+
+// components/navigation/PageShell.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Shared storefront page shell: renders skip link, AnnounceBar, SiteHeader
+ * (with labeled primary nav), <main id="main-content" tabindex="-1">, and
+ * SiteFooter with semantic lists. Backward-compatible with SiteHeader and
+ * SiteFooter props.
+ */
+function PageShell({
+  brand,
+  links,
+  active,
+  cartCount = 0,
+  onNav,
+  announcement,
+  showAnnounceBar = true,
+  announceProps,
+  headerProps,
+  footerColumns,
+  columns,
+  footerBrand,
+  tagline,
+  legal,
+  meta,
+  footerStyle,
+  footerProps,
+  mainStyle,
+  mainProps,
+  skipLinkText = 'Skip to main content',
+  children,
+  style,
+  ...rest
+}) {
+  const AnnounceBar = __ds_scope.AnnounceBar;
+  const SiteHeader = __ds_scope.SiteHeader;
+  const SiteFooter = __ds_scope.SiteFooter;
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      minHeight: '100vh',
+      background: 'var(--surface-page)',
+      color: 'var(--text-body)',
+      fontFamily: 'var(--font-sans)',
+      ...style
+    }
+  }, rest), /*#__PURE__*/React.createElement("a", {
+    href: "#main-content",
+    className: "apx-skip-link"
+  }, skipLinkText), showAnnounceBar && AnnounceBar && /*#__PURE__*/React.createElement(AnnounceBar, announceProps, announcement), SiteHeader && /*#__PURE__*/React.createElement(SiteHeader, _extends({
+    brand: brand,
+    links: links,
+    active: active,
+    cartCount: cartCount,
+    onNav: onNav
+  }, headerProps)), /*#__PURE__*/React.createElement("main", _extends({
+    id: "main-content",
+    tabIndex: -1,
+    style: mainStyle
+  }, mainProps), children), SiteFooter && /*#__PURE__*/React.createElement(SiteFooter, _extends({
+    columns: footerColumns ?? columns,
+    brand: footerBrand,
+    tagline: tagline,
+    legal: legal,
+    meta: meta,
+    style: footerStyle
+  }, footerProps)));
+}
+Object.assign(__ds_scope, { PageShell });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/PageShell.jsx", error: String((e && e.message) || e) }); }
 
 // components/navigation/Tabs.jsx
 try { (() => {
@@ -2489,6 +2569,8 @@ __ds_ns.Card = __ds_scope.Card;
 __ds_ns.Icon = __ds_scope.Icon;
 
 __ds_ns.AnnounceBar = __ds_scope.AnnounceBar;
+
+__ds_ns.PageShell = __ds_scope.PageShell;
 
 __ds_ns.SiteFooter = __ds_scope.SiteFooter;
 
