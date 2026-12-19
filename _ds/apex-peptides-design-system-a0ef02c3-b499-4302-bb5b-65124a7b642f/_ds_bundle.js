@@ -289,7 +289,9 @@ function Tag({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "2",
-    strokeLinecap: "round"
+    strokeLinecap: "round",
+    "aria-hidden": "true",
+    focusable: "false"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M18 6 6 18M6 6l12 12"
   }))));
@@ -384,7 +386,9 @@ function Dialog({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "1.75",
-    strokeLinecap: "round"
+    strokeLinecap: "round",
+    "aria-hidden": "true",
+    focusable: "false"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M18 6 6 18M6 6l12 12"
   })))), /*#__PURE__*/React.createElement("div", {
@@ -546,7 +550,9 @@ function Checkbox({
     stroke: "#fff",
     strokeWidth: "3",
     strokeLinecap: "round",
-    strokeLinejoin: "round"
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+    focusable: "false"
   }, /*#__PURE__*/React.createElement("path", {
     d: "M20 6 9 17l-5-5"
   }))), label && /*#__PURE__*/React.createElement("span", null, label));
@@ -793,6 +799,8 @@ function Select({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "1.75",
+    "aria-hidden": "true",
+    focusable: "false",
     style: {
       position: 'absolute',
       right: 12,
@@ -1080,16 +1088,20 @@ function SiteFooter({
     }
   }, tagline ?? "Research-grade peptides, sourced and verified to a standard we'd stake our name on.")), cols.map(col => /*#__PURE__*/React.createElement("div", {
     key: col.title
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", {
     style: {
+      margin: '0 0 14px',
+      fontWeight: 400,
       fontSize: 'var(--text-xs)',
       letterSpacing: 'var(--tracking-caps)',
       textTransform: 'uppercase',
-      color: 'var(--bone-400)',
-      marginBottom: 14
+      color: 'var(--bone-400)'
     }
-  }, col.title), /*#__PURE__*/React.createElement("div", {
+  }, col.title), /*#__PURE__*/React.createElement("ul", {
     style: {
+      listStyle: 'none',
+      margin: 0,
+      padding: 0,
       display: 'flex',
       flexDirection: 'column',
       gap: 9
@@ -1097,10 +1109,12 @@ function SiteFooter({
   }, col.items.map(item => {
     const label = typeof item === 'string' ? item : item.label;
     const href = typeof item === 'string' ? '#' : item.href ?? '#';
-    return /*#__PURE__*/React.createElement("a", {
-      key: label,
+    return /*#__PURE__*/React.createElement("li", {
+      key: label
+    }, /*#__PURE__*/React.createElement("a", {
       href: href,
       style: {
+        display: 'inline-block',
         fontSize: 'var(--text-sm)',
         color: 'var(--bone-200)',
         textDecoration: 'none',
@@ -1109,7 +1123,7 @@ function SiteFooter({
       },
       onMouseEnter: e => e.currentTarget.style.color = 'var(--bone-50)',
       onMouseLeave: e => e.currentTarget.style.color = 'var(--bone-200)'
-    }, label);
+    }, label));
   }))))), /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 'var(--container-max)',
@@ -1208,7 +1222,10 @@ function SiteHeader({
       fontFamily: 'var(--font-sans)',
       ...style
     }
-  }, rest), /*#__PURE__*/React.createElement("div", {
+  }, rest), /*#__PURE__*/React.createElement("a", {
+    href: "#main-content",
+    className: "apx-skip-link"
+  }, "Skip to main content"), /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 'var(--container-max)',
       margin: '0 auto',
@@ -1240,6 +1257,7 @@ function SiteHeader({
       color: 'var(--moss-500)'
     }
   }, "\xB7"), "Peptides")), /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "Primary",
     style: {
       display: 'flex',
       gap: 30
@@ -1249,6 +1267,7 @@ function SiteHeader({
     return /*#__PURE__*/React.createElement("a", {
       key: l.key,
       href: l.href ?? '#',
+      "aria-current": on ? 'page' : undefined,
       onClick: e => go(e, l),
       style: {
         fontSize: 'var(--text-sm)',
