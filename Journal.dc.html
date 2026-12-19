@@ -15,6 +15,7 @@
 <style>
   html, body { margin: 0; padding: 0; }
   ::selection { background: var(--moss-200); }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--moss-500); outline-offset: 2px; }
   @media (max-width: 720px) {
     body { overflow-x: hidden; }
     header > div { height: auto !important; flex-wrap: wrap; padding: 12px 20px !important; row-gap: 6px; }
@@ -87,9 +88,9 @@
         <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="80px,28px">Testing</x-import>
         <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tag" hint-size="70px,28px">Sourcing</x-import>
       </div>
-      <div style="display:flex; gap:14px; color:var(--text-muted);">
-        <a href="#" aria-label="Share" style="display:inline-flex; color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="share-2" style="width:18px; height:18px;"></i></a>
-        <a href="#" aria-label="Save" style="display:inline-flex; color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="bookmark" style="width:18px; height:18px;"></i></a>
+      <div style="display:flex; gap:8px; color:var(--text-muted);">
+        <a href="#" aria-label="Share" style="display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; padding:4px; box-sizing:border-box; border-radius:var(--radius-xs); color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="share-2" style="width:18px; height:18px;"></i></a>
+        <a href="#" aria-label="Save" style="display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; padding:4px; box-sizing:border-box; border-radius:var(--radius-xs); color:inherit;" style-hover="color:var(--text-strong);"><i data-lucide="bookmark" style="width:18px; height:18px;"></i></a>
       </div>
     </div>
   </div>
