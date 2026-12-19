@@ -199,7 +199,7 @@ function Badge({
       bd: 'var(--moss-200)'
     },
     warning: {
-      fg: 'var(--amber-500)',
+      fg: '#87540E',
       bg: '#F6ECD9',
       bd: '#E7CE9E'
     },
@@ -209,7 +209,7 @@ function Badge({
       bd: '#E3B4AC'
     },
     brass: {
-      fg: 'var(--brass-600)',
+      fg: '#6E5626',
       bg: '#F3EAD3',
       bd: 'var(--brass-300)'
     }
@@ -534,7 +534,7 @@ function Checkbox({
       height: 20,
       flexShrink: 0,
       borderRadius: 'var(--radius-xs)',
-      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-strong)'}`,
+      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-control)'}`,
       background: on ? 'var(--accent)' : 'var(--surface-card)',
       transition: 'background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard)'
     }
@@ -604,7 +604,7 @@ function Input({
       height: h,
       padding: '0 12px',
       background: 'var(--surface-card)',
-      border: `1px solid ${error ? 'var(--danger)' : focused ? 'var(--accent)' : 'var(--border-default)'}`,
+      border: `1px solid ${error ? 'var(--danger)' : focused ? 'var(--accent)' : 'var(--border-control)'}`,
       borderRadius: 'var(--radius-sm)',
       boxShadow: focused ? '0 0 0 3px var(--focus-ring)' : 'none',
       transition: 'border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)'
@@ -710,7 +710,7 @@ function Radio({
       height: 20,
       flexShrink: 0,
       borderRadius: '50%',
-      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-strong)'}`,
+      border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border-control)'}`,
       background: 'var(--surface-card)',
       transition: 'border-color var(--dur-fast) var(--ease-standard)'
     }
@@ -778,7 +778,7 @@ function Select({
       height: h,
       padding: '0 40px 0 12px',
       background: 'var(--surface-card)',
-      border: `1px solid ${error ? 'var(--danger)' : 'var(--border-default)'}`,
+      border: `1px solid ${error ? 'var(--danger)' : 'var(--border-control)'}`,
       borderRadius: 'var(--radius-sm)',
       fontFamily: 'var(--font-sans)',
       fontSize: 'var(--text-base)',
@@ -866,7 +866,7 @@ function Switch({
       height: 24,
       flexShrink: 0,
       borderRadius: 'var(--radius-pill)',
-      background: on ? 'var(--accent)' : 'var(--bone-300)',
+      background: on ? 'var(--accent)' : 'var(--border-control)',
       transition: 'background var(--dur-base) var(--ease-standard)'
     }
   }, /*#__PURE__*/React.createElement("span", {
