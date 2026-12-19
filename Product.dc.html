@@ -15,6 +15,7 @@
 <style>
   html, body { margin: 0; padding: 0; }
   ::selection { background: var(--moss-200); }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--moss-500); outline-offset: 2px; }
   @media (max-width: 720px) {
     body { overflow-x: hidden; }
     header > div { height: auto !important; flex-wrap: wrap; padding: 12px 20px !important; row-gap: 6px; }
@@ -92,8 +93,10 @@
         </div>
 
         <div style="margin-top:32px;">
-          <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tabs" items="{{ tabItems }}" value="{{ tab }}" onChange="{{ setTab }}" hint-size="100%,44px"></x-import>
-          <p style="margin-top:18px; font-size:var(--text-base); line-height:1.7; color:var(--text-body);">{{ tabBody }}</p>
+          <x-import component-from-global-scope="ApexPeptidesDesignSystem_a0ef02.Tabs" id-prefix="product-tabs" items="{{ tabItems }}" value="{{ tab }}" onChange="{{ setTab }}" hint-size="100%,44px"></x-import>
+          <div role="tabpanel" id="{{ tabPanelId }}" aria-labelledby="{{ tabButtonId }}" tabindex="0" style="margin-top:18px;">
+            <p style="margin:0; font-size:var(--text-base); line-height:1.7; color:var(--text-body);">{{ tabBody }}</p>
+          </div>
         </div>
       </div>
 
@@ -152,6 +155,8 @@ class Component extends DCLogic {
         { value: 'research', label: 'Research' },
       ],
       tabBody: tabBody[this.state.tab],
+      tabPanelId: 'product-tabs-panel-' + this.state.tab,
+      tabButtonId: 'product-tabs-tab-' + this.state.tab,
       setTab: (v) => this.setState({ tab: v }),
       inc: () => this.setState(s => ({ qty: s.qty + 1 })),
       dec: () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) })),
